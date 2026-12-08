@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" id="meta-theme-color" content="#111111" />
+  <title>MEZZANOTTE EXPRESS · 31.12.2026</title>
+  <meta name="description" content="MEZZANOTTE EXPRESS — Il treno che insegue la mezzanotte. Cena di Capodanno 31.12.2026, partenza ore 20:00." />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('mx-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.dataset.theme = saved;
+          var meta = document.getElementById('meta-theme-color');
+          if (meta) meta.setAttribute('content', saved === 'light' ? '#F2F0E9' : '#111111');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Mobile Station Bar -->
+  <nav class="station-nav" aria-label="Sezioni del sito">
+    <div class="station-nav__inner">
+      <a href="#biglietto" class="station-nav__brand">MX·2627</a>
+      <ul class="station-nav__links">
+        <li><a href="#partenze">Orari</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#bagaglio">Bagaglio</a></li>
+        <li><a href="#binario">Binario</a></li>
+      </ul>
+      <button
+        type="button"
+        class="theme-toggle"
+        id="theme-toggle"
+        aria-label="Cambia tema tra scuro e chiaro"
+        aria-pressed="false"
+      >
+        <span class="theme-toggle__swatch" aria-hidden="true"></span>
+        <span class="theme-toggle__label" id="theme-toggle-label">CHIARO</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="poster">
+    <!-- =========================================================
+         1. BIGLIETTO (HERO)
+    ========================================================== -->
+    <header id="biglietto" class="section section--ticket">
+      <article class="ticket" aria-label="Biglietto ferroviario Mezzanotte Express">
+        <!-- Upper ticket body -->
+        <div class="ticket__main">
+          <div class="ticket__topbar">
+            <span class="mono-tag mono-tag--accent">TRENO 2026 → 2027</span>
+            <span class="mono-code">COD. MX-311226</span>
+          </div>
+
+          <div class="ticket__hero">
+            <p class="ticket__kicker">SERVIZIO SPECIALE DI CAPODANNO</p>
+            <h1 class="ticket__title">
+              <span>MEZZANOTTE</span>
+              <span class="ticket__title-accent">EXPRESS</span>
+            </h1>
+            <p class="ticket__subtitle">“Il treno che insegue la mezzanotte”</p>
+          </div>
+
+          <!-- Giant Departure Stamp -->
+          <div class="ticket__departure-hero" aria-label="Data e ora di partenza">
+            <div class="ticket__departure-time">20:00</div>
+            <div class="ticket__departure-date">
+              <span class="mono-label">DATA PARTENZA</span>
+              <strong class="ticket__date-val">31.12.2026</strong>
+              <span class="mono-sub">ORA ITALIANA · CET</span>
+            </div>
+          </div>
+
+          <!-- Ticket structured fields -->
+          <dl class="ticket__grid">
+            <div class="ticket__field ticket__field--wide">
+              <dt>BINARIO</dt>
+              <dd>Via Colombo Gajone 48, Ovada (AL)</dd>
+            </div>
+            <div class="ticket__field">
+              <dt>PASSEGGERI</dt>
+              <dd>10</dd>
+            </div>
+            <div class="ticket__field">
+              <dt>CAPOLINEA</dt>
+              <dd>00:00 · CASA</dd>
+            </div>
+            <div class="ticket__field">
+              <dt>CARROZZA / POSTO</dt>
+              <dd>01 · LIBERO</dd>
+            </div>
+            <div class="ticket__field">
+              <dt>CLASSE</dt>
+              <dd>UNICA · 6 FERMATE</dd>
+            </div>
+          </dl>
+
+          <p class="ticket__concept">
+            Un viaggio intorno al mondo seguendo lo scoccare della mezzanotte: ogni portata arriva quando l'anno nuovo entra in un paese diverso, fino al capolinea a casa nostra alle 00:00.
+          </p>
+        </div>
+
+        <!-- Tear-off dashed perforation -->
+        <div class="ticket__perforation" aria-hidden="true">
+          <span class="ticket__notch ticket__notch--left"></span>
+          <div class="ticket__tear-line">
+            <span>TAGLIANDO · STRAPPARE QUI</span>
+          </div>
+          <span class="ticket__notch ticket__notch--right"></span>
+        </div>
+
+        <!-- Lower ticket stub: Live Countdown + Barcode -->
+        <div class="ticket__stub">
+          <div class="countdown" id="countdown-block" aria-live="polite">
+            <p class="countdown__label" id="countdown-label">Arrivo previsto al capolinea tra</p>
+
+            <div class="countdown__digits" id="countdown-digits">
+              <div class="countdown__unit">
+                <span class="countdown__num" id="cd-days">--</span>
+                <span class="countdown__tag">GIORNI</span>
+              </div>
+              <span class="countdown__sep" aria-hidden="true">:</span>
+              <div class="countdown__unit">
+                <span class="countdown__num" id="cd-hours">--</span>
+                <span class="countdown__tag">ORE</span>
+              </div>
+              <span class="countdown__sep" aria-hidden="true">:</span>
+              <div class="countdown__unit">
+                <span class="countdown__num" id="cd-mins">--</span>
+                <span class="countdown__tag">MIN</span>
+              </div>
+              <span class="countdown__sep" aria-hidden="true">:</span>
+              <div class="countdown__unit">
+                <span class="countdown__num" id="cd-secs">--</span>
+                <span class="countdown__tag">SEC</span>
+              </div>
+            </div>
+
+            <div class="countdown__arrived" id="countdown-arrived" hidden>
+              <span class="countdown__arrived-big">BUON 2027</span>
+              <span class="countdown__arrived-sub">ARRIVATI AL CAPOLINEA · CASA</span>
+            </div>
+          </div>
+
+          <!-- Dynamic Live Status Banner (shown automatically on NYE or preview) -->
+          <div class="live-banner" id="live-banner" hidden>
+            <span class="live-banner__dot" aria-hidden="true"></span>
+            <span class="live-banner__text" id="live-banner-text"></span>
+          </div>
+
+          <div class="ticket__barcode-row" aria-hidden="true">
+            <div class="barcode"></div>
+            <div class="ticket__barcode-meta">
+              <span>MX-2026-2027-OVADA</span>
+              <span>VALIDO 31.12.26 → 01.01.27</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </header>
+
+    <!-- =========================================================
+         2. TRENI GIÀ PARTITI
+    ========================================================== -->
+    <section id="gia-partiti" class="section section--departed" aria-labelledby="title-departed">
+      <div class="section__header section__header--compact">
+        <div class="section__eyebrow">
+          <span>SEZIONE 01</span>
+          <span>FUSI ORARI ANTICIPATI</span>
+        </div>
+        <h2 id="title-departed" class="section__title section__title--sm">TRENI GIÀ PARTITI</h2>
+        <p class="section__intro">
+          Dove l'anno nuovo è già arrivato prima che noi stappiamo la prima bottiglia.
+        </p>
+      </div>
+
+      <ul class="departed-list">
+        <li class="departed-item" data-time="2026-12-31T12:00:00+01:00">
+          <span class="departed-item__time">12:00</span>
+          <span class="departed-item__city">Auckland</span>
+          <span class="departed-item__status">PARTITO</span>
+        </li>
+        <li class="departed-item" data-time="2026-12-31T14:00:00+01:00">
+          <span class="departed-item__time">14:00</span>
+          <span class="departed-item__city">Sydney</span>
+          <span class="departed-item__status">PARTITO</span>
+        </li>
+        <li class="departed-item" data-time="2026-12-31T16:00:00+01:00">
+          <span class="departed-item__time">16:00</span>
+          <span class="departed-item__city">Tokyo</span>
+          <span class="departed-item__status">PARTITO</span>
+        </li>
+        <li class="departed-item" data-time="2026-12-31T17:00:00+01:00">
+          <span class="departed-item__time">17:00</span>
+          <span class="departed-item__city">Pechino</span>
+          <span class="departed-item__status">PARTITO</span>
+        </li>
+        <li class="departed-item" data-time="2026-12-31T18:00:00+01:00">
+          <span class="departed-item__time">18:00</span>
+          <span class="departed-item__city">Bangkok</span>
+          <span class="departed-item__status">PARTITO</span>
+        </li>
+        <li class="departed-item" data-time="2026-12-31T19:30:00+01:00">
+          <span class="departed-item__time">19:30</span>
+          <span class="departed-item__city">Nuova Delhi</span>
+          <span class="departed-item__status">PARTITO</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- =========================================================
+         3. TABELLONE PARTENZE (PROGRAMMA)
+    ========================================================== -->
+    <section id="partenze" class="section section--board" aria-labelledby="title-board">
+      <div class="section__header">
+        <div class="section__eyebrow">
+          <span>SEZIONE 02</span>
+          <span>PROGRAMMA DELLA SERATA</span>
+        </div>
+        <h2 id="title-board" class="section__title">TABELLONE PARTENZE</h2>
+      </div>
+
+      <div class="board-head" aria-hidden="true">
+        <span>ORA</span>
+        <span>DESTINAZIONE / EVENTO</span>
+        <span class="board-head__right">FERMATA</span>
+      </div>
+
+      <ol class="board-list">
+        <li class="board-row" data-stop-id="2000" data-start="2026-12-31T20:00:00+01:00" data-end="2026-12-31T21:00:00+01:00">
+          <div class="board-row__time-col">
+            <time class="board-row__time" datetime="2026-12-31T20:00+01:00">20:00</time>
+            <span class="board-row__badge">01</span>
+          </div>
+          <div class="board-row__info">
+            <div class="board-row__top">
+              <h3 class="board-row__dest">PARTENZA · KARACHI</h3>
+              <span class="board-row__state" data-state-label>IN ORARIO</span>
+            </div>
+            <p class="board-row__desc">Arrivo, consegna del biglietto-passaporto, aperitivo in piedi</p>
+          </div>
+        </li>
+
+        <li class="board-row" data-stop-id="2100" data-start="2026-12-31T21:00:00+01:00" data-end="2026-12-31T22:00:00+01:00">
+          <div class="board-row__time-col">
+            <time class="board-row__time" datetime="2026-12-31T21:00+01:00">21:00</time>
+            <span class="board-row__badge">02</span>
+          </div>
+          <div class="board-row__info">
+            <div class="board-row__top">
+              <h3 class="board-row__dest">TBILISI / DUBAI</h3>
+              <span class="board-row__state" data-state-label>IN ORARIO</span>
+            </div>
+            <p class="board-row__desc">Tutti a tavola. Primo timbro sul passaporto</p>
+          </div>
+        </li>
+
+        <li class="board-row" data-stop-id="2200" data-start="2026-12-31T22:00:00+01:00" data-end="2026-12-31T23:00:00+01:00">
+          <div class="board-row__time-col">
+            <time class="board-row__time" datetime="2026-12-31T22:00+01:00">22:00</time>
+            <span class="board-row__badge">03</span>
+          </div>
+          <div class="board-row__info">
+            <div class="board-row__top">
+              <h3 class="board-row__dest">MOSCA</h3>
+              <span class="board-row__state" data-state-label>IN ORARIO</span>
+            </div>
+            <p class="board-row__desc">Brindisi alla russa: shot di vodka ghiacciata + cetriolino, “S Novym godom!”. Poi il primo</p>
+          </div>
+        </li>
+
+        <li class="board-row" data-stop-id="2300" data-start="2026-12-31T23:00:00+01:00" data-end="2026-12-31T23:40:00+01:00">
+          <div class="board-row__time-col">
+            <time class="board-row__time" datetime="2026-12-31T23:00+01:00">23:00</time>
+            <span class="board-row__badge">04</span>
+          </div>
+          <div class="board-row__info">
+            <div class="board-row__top">
+              <h3 class="board-row__dest">ATENE</h3>
+              <span class="board-row__state" data-state-label>IN ORARIO</span>
+            </div>
+            <p class="board-row__desc">Secondo</p>
+          </div>
+        </li>
+
+        <li class="board-row" data-stop-id="2340" data-start="2026-12-31T23:40:00+01:00" data-end="2027-01-01T00:00:00+01:00">
+          <div class="board-row__time-col">
+            <time class="board-row__time" datetime="2026-12-31T23:40+01:00">23:40</time>
+            <span class="board-row__badge">05</span>
+          </div>
+          <div class="board-row__info">
+            <div class="board-row__top">
+              <h3 class="board-row__dest">ULTIMA CHIAMATA</h3>
+              <span class="board-row__state" data-state-label>IN ORARIO</span>
+            </div>
+            <p class="board-row__desc">Cotechino e lenticchie, distribuzione di uva e spumante</p>
+          </div>
+        </li>
+
+        <li class="board-row board-row--capolinea" data-stop-id="0000" data-start="2027-01-01T00:00:00+01:00" data-end="2027-01-01T00:10:00+01:00">
+          <div class="board-row__time-col">
+            <time class="board-row__time" datetime="2027-01-01T00:00+01:00">00:00</time>
+            <span class="board-row__badge">★</span>
+          </div>
+          <div class="board-row__info">
+            <div class="board-row__top">
+              <h3 class="board-row__dest">CAPOLINEA · CASA</h3>
+              <span class="board-row__state" data-state-label>MEZZANOTTE</span>
+            </div>
+            <p class="board-row__desc">Countdown, 12 acini d'uva sui 12 rintocchi, brindisi</p>
+          </div>
+        </li>
+
+        <li class="board-row" data-stop-id="0010" data-start="2027-01-01T00:10:00+01:00" data-end="2027-01-01T01:00:00+01:00">
+          <div class="board-row__time-col">
+            <time class="board-row__time" datetime="2027-01-01T00:10+01:00">00:10</time>
+            <span class="board-row__badge">07</span>
+          </div>
+          <div class="board-row__info">
+            <div class="board-row__top">
+              <h3 class="board-row__dest">FUOCHI SUL BINARIO</h3>
+              <span class="board-row__state" data-state-label>IN ORARIO</span>
+            </div>
+            <p class="board-row__desc">Tutti fuori per i fuochi d'artificio</p>
+          </div>
+        </li>
+
+        <li class="board-row" data-stop-id="0100" data-start="2027-01-01T01:00:00+01:00" data-end="2027-01-01T02:00:00+01:00">
+          <div class="board-row__time-col">
+            <time class="board-row__time" datetime="2027-01-01T01:00+01:00">01:00</time>
+            <span class="board-row__badge">08</span>
+          </div>
+          <div class="board-row__info">
+            <div class="board-row__top">
+              <h3 class="board-row__dest">LONDRA → RITORNO IN ITALIA</h3>
+              <span class="board-row__state" data-state-label>IN ORARIO</span>
+            </div>
+            <p class="board-row__desc">Pandoro e panettone</p>
+          </div>
+        </li>
+
+        <li class="board-row board-row--night" data-stop-id="dopo" data-start="2027-01-01T02:00:00+01:00" data-end="2027-01-01T06:30:00+01:00">
+          <div class="board-row__time-col">
+            <span class="board-row__time board-row__time--word">DOPO</span>
+            <span class="board-row__badge">∞</span>
+          </div>
+          <div class="board-row__info">
+            <div class="board-row__top">
+              <h3 class="board-row__dest">CORSE NOTTURNE</h3>
+              <span class="board-row__state" data-state-label>NOTTURNO</span>
+            </div>
+            <p class="board-row__desc">Musica e chiacchiere. 04:00 Rio · 06:00 New York (l'ultimo treno, per chi resiste)</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- =========================================================
+         4. VAGONE RISTORANTE (MENU)
+    ========================================================== -->
+    <section id="menu" class="section section--menu" aria-labelledby="title-menu">
+      <div class="section__header">
+        <div class="section__eyebrow">
+          <span>SEZIONE 03</span>
+          <span>CARROZZA RISTORAZIONE</span>
+        </div>
+        <h2 id="title-menu" class="section__title">VAGONE RISTORANTE</h2>
+      </div>
+
+      <!-- Dietary notice -->
+      <div class="notice-bar" role="note">
+        <span class="notice-bar__tag">AVVISO DI BORDO</span>
+        <p class="notice-bar__text">Tutto il menu è senza formaggi, noci e nocciole.</p>
+      </div>
+
+      <!-- Allergen legend -->
+      <div class="allergen-legend" aria-label="Legenda allergeni">
+        <span class="allergen-legend__title">LEGENDA ALLERGENI</span>
+        <ul class="allergen-legend__list">
+          <li><span class="chip">G</span> glutine</li>
+          <li><span class="chip">U</span> uova</li>
+          <li><span class="chip">S</span> sesamo</li>
+          <li><span class="chip">L</span> latte</li>
+          <li><span class="chip">V</span> vegetariano</li>
+        </ul>
+      </div>
+
+      <!-- Course groups -->
+      <div class="menu-stops">
+        <!-- 20:00 -->
+        <article class="menu-stop" data-menu-stop="2000">
+          <div class="menu-stop__header">
+            <div class="menu-stop__time">20:00</div>
+            <div class="menu-stop__meta">
+              <span class="menu-stop__course">APERITIVO</span>
+              <h3 class="menu-stop__route">KARACHI</h3>
+            </div>
+          </div>
+          <ul class="dish-list">
+            <li class="dish">
+              <div class="dish__main">
+                <h4 class="dish__name">Biglietto di sola andata</h4>
+                <p class="dish__real">Samosa al forno di patate e piselli · Pakistan</p>
+              </div>
+              <div class="dish__allergens" aria-label="Allergeni: glutine, vegetariano">
+                <span class="chip">G</span>
+                <span class="chip">V</span>
+              </div>
+            </li>
+            <li class="dish">
+              <div class="dish__main">
+                <h4 class="dish__name">Spiedini di bordo</h4>
+                <p class="dish__real">Spiedini di pollo alle spezie dolci · Pakistan</p>
+              </div>
+            </li>
+          </ul>
+        </article>
+
+        <!-- 21:00 -->
+        <article class="menu-stop" data-menu-stop="2100">
+          <div class="menu-stop__header">
+            <div class="menu-stop__time">21:00</div>
+            <div class="menu-stop__meta">
+              <span class="menu-stop__course">ANTIPASTO</span>
+              <h3 class="menu-stop__route">TBILISI / DUBAI</h3>
+            </div>
+          </div>
+          <ul class="dish-list">
+            <li class="dish">
+              <div class="dish__main">
+                <h4 class="dish__name">Coincidenza per il Golfo</h4>
+                <p class="dish__real">Hummus con pita calda · Medio Oriente</p>
+              </div>
+              <div class="dish__allergens" aria-label="Allergeni: sesamo, glutine, vegetariano">
+                <span class="chip">S</span>
+                <span class="chip">G</span>
+                <span class="chip">V</span>
+              </div>
+            </li>
+          </ul>
+        </article>
+
+        <!-- 22:00 -->
+        <article class="menu-stop" data-menu-stop="2200">
+          <div class="menu-stop__header">
+            <div class="menu-stop__time">22:00</div>
+            <div class="menu-stop__meta">
+              <span class="menu-stop__course">PRIMO</span>
+              <h3 class="menu-stop__route">MOSCA</h3>
+            </div>
+          </div>
+          <ul class="dish-list">
+            <li class="dish">
+              <div class="dish__main">
+                <h4 class="dish__name">Brindisi alla russa</h4>
+                <p class="dish__real">Shot di vodka ghiacciata con cetriolino (analcolico: shot di kompot)</p>
+              </div>
+            </li>
+            <li class="dish">
+              <div class="dish__main">
+                <h4 class="dish__name">Transiberiana</h4>
+                <p class="dish__real">Insalata Olivier, l'insalata russa del Capodanno russo · Russia</p>
+              </div>
+              <div class="dish__allergens" aria-label="Allergeni: uova">
+                <span class="chip">U</span>
+              </div>
+            </li>
+            <li class="dish">
+              <div class="dish__main">
+                <h4 class="dish__name">Vagone letto</h4>
+                <p class="dish__real">Pelmeni al ragù, i ravioli russi incontrano il ragù italiano · Russia/Italia</p>
+              </div>
+              <div class="dish__allergens" aria-label="Allergeni: glutine, uova">
+                <span class="chip">G</span>
+                <span class="chip">U</span>
+              </div>
+            </li>
+          </ul>
+        </article>
+
+        <!-- 23:00 -->
+        <article class="menu-stop" data-menu-stop="2300">
+          <div class="menu-stop__header">
+            <div class="menu-stop__time">23:00</div>
+            <div class="menu-stop__meta">
+              <span class="menu-stop__course">SECONDO E CONTORNO</span>
+              <h3 class="menu-stop__route">ATENE</h3>
+            </div>
+          </div>
+          <ul class="dish-list">
+            <li class="dish">
+              <div class="dish__main">
+                <h4 class="dish__name">Salamella di Atene</h4>
+                <p class="dish__real">Salamella al forno con arancia e origano, come la loukaniko greca · Grecia</p>
+              </div>
+            </li>
+            <li class="dish">
+              <div class="dish__main">
+                <h4 class="dish__name">Patate dell'Egeo</h4>
+                <p class="dish__real">Patate al forno al limone e origano · Grecia</p>
+              </div>
+              <div class="dish__allergens" aria-label="Allergeni: vegetariano">
+                <span class="chip">V</span>
+              </div>
+            </li>
+          </ul>
+        </article>
+
+        <!-- 00:00 -->
+        <article class="menu-stop menu-stop--capolinea" data-menu-stop="0000">
+          <div class="menu-stop__header">
+            <div class="menu-stop__time">00:00</div>
+            <div class="menu-stop__meta">
+              <span class="menu-stop__course">MEZZANOTTE</span>
+              <h3 class="menu-stop__route">CAPOLINEA</h3>
+            </div>
+          </div>
+          <ul class="dish-list">
+            <li class="dish">
+              <div class="dish__main">
+                <h4 class="dish__name">Capolinea</h4>
+                <p class="dish__real">Cotechino e lenticchie · Italia</p>
+              </div>
+            </li>
+            <li class="dish">
+              <div class="dish__main">
+                <h4 class="dish__name">12 rintocchi</h4>
+                <p class="dish__real">12 acini d'uva · Spagna</p>
+              </div>
+              <div class="dish__allergens" aria-label="Allergeni: vegetariano">
+                <span class="chip">V</span>
+              </div>
+            </li>
+          </ul>
+        </article>
+
+        <!-- 01:00 -->
+        <article class="menu-stop" data-menu-stop="0100">
+          <div class="menu-stop__header">
+            <div class="menu-stop__time">01:00</div>
+            <div class="menu-stop__meta">
+              <span class="menu-stop__course">DOLCE</span>
+              <h3 class="menu-stop__route">LONDRA → RITORNO IN ITALIA</h3>
+            </div>
+          </div>
+          <ul class="dish-list">
+            <li class="dish">
+              <div class="dish__main">
+                <h4 class="dish__name">Binario Verona</h4>
+                <p class="dish__real">Pandoro</p>
+              </div>
+              <div class="dish__allergens" aria-label="Allergeni: glutine, uova, latte">
+                <span class="chip">G</span>
+                <span class="chip">U</span>
+                <span class="chip">L</span>
+              </div>
+            </li>
+            <li class="dish">
+              <div class="dish__main">
+                <h4 class="dish__name">Binario Milano</h4>
+                <p class="dish__real">Panettone</p>
+              </div>
+              <div class="dish__allergens" aria-label="Allergeni: glutine, uova, latte">
+                <span class="chip">G</span>
+                <span class="chip">U</span>
+                <span class="chip">L</span>
+              </div>
+            </li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Bevande di bordo -->
+      <div class="drinks-box">
+        <div class="drinks-box__label">BEVANDE DI BORDO</div>
+        <p class="drinks-box__items">
+          Spumante per il brindisi <span class="sep">·</span> Vodka per Mosca <span class="sep">·</span> Kompot (bevanda di frutta, Russia) <span class="sep">·</span> Acqua
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. BAGAGLIO A MANO (COSA PORTARE)
+    ========================================================== -->
+    <section id="bagaglio" class="section section--luggage" aria-labelledby="title-luggage">
+      <div class="section__header">
+        <div class="section__eyebrow">
+          <span>SEZIONE 04</span>
+          <span>COSA PORTARE A BORDO</span>
+        </div>
+        <h2 id="title-luggage" class="section__title">BAGAGLIO A MANO</h2>
+      </div>
+
+      <ol class="luggage-list">
+        <li class="luggage-item">
+          <span class="luggage-item__num">01</span>
+          <div class="luggage-item__body">
+            <p class="luggage-item__title">Una bottiglia da un paese del mondo</p>
+            <p class="luggage-item__sub">È il tuo biglietto d'ingresso.</p>
+          </div>
+        </li>
+        <li class="luggage-item">
+          <span class="luggage-item__num">02</span>
+          <div class="luggage-item__body">
+            <p class="luggage-item__title">Qualcosa di caldo</p>
+            <p class="luggage-item__sub">Per i fuochi delle 00:10.</p>
+          </div>
+        </li>
+        <li class="luggage-item">
+          <span class="luggage-item__num">03</span>
+          <div class="luggage-item__body">
+            <p class="luggage-item__title">Fame</p>
+            <p class="luggage-item__sub">Sono 6 fermate.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- =========================================================
+         6. COME RAGGIUNGERE IL BINARIO (INDICAZIONI)
+    ========================================================== -->
+    <section id="binario" class="section section--station" aria-labelledby="title-station">
+      <div class="section__header">
+        <div class="section__eyebrow">
+          <span>SEZIONE 05</span>
+          <span>INDICAZIONI DI STAZIONE</span>
+        </div>
+        <h2 id="title-station" class="section__title">COME RAGGIUNGERE IL BINARIO</h2>
+      </div>
+
+      <dl class="info-table">
+        <div class="info-table__row">
+          <dt>INDIRIZZO</dt>
+          <dd>Via Colombo Gajone 48, Ovada (AL)</dd>
+        </div>
+        <div class="info-table__row">
+          <dt>CITOFONO</dt>
+          <dd>Tommaso Raffaghello</dd>
+        </div>
+        <div class="info-table__row">
+          <dt>PARCHEGGIO</dt>
+          <dd>Posteggio sulla strada</dd>
+        </div>
+      </dl>
+
+      <a
+        class="btn-maps"
+        href="https://www.google.com/maps/search/?api=1&query=Via+Colombo+Gajone+48%2C+Ovada+AL"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>APRI IN MAPS</span>
+        <span class="btn-maps__arrow" aria-hidden="true">→</span>
+      </a>
+    </section>
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================== -->
+    <footer class="footer">
+      <div class="footer__rule" aria-hidden="true"></div>
+      <p class="footer__text">
+        MEZZANOTTE EXPRESS · Treno 2026 → 2027 · Si prega di non scendere prima del capolinea.
+      </p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
