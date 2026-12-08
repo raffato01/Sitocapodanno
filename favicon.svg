@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Sfondo giallo tabellone / copertina Passaporto Mezzanotte Express -->
+  <rect width="64" height="64" rx="8" fill="#FFC700" />
+
+  <!-- 00:00 in stile grotesk condensato ultra-bold -->
+  <g fill="#111111">
+    <rect x="4" y="13" width="11" height="28" rx="5.5" />
+    <rect x="17" y="13" width="11" height="28" rx="5.5" />
+    <rect x="30" y="19.5" width="4" height="4.5" />
+    <rect x="30" y="30" width="4" height="4.5" />
+    <rect x="36" y="13" width="11" height="28" rx="5.5" />
+    <rect x="49" y="13" width="11" height="28" rx="5.5" />
+
+    <!-- Linea orizzontale della copertina del passaporto -->
+    <rect x="4" y="47" width="56" height="4.5" />
+  </g>
+
+  <!-- Fori interni degli zeri -->
+  <g fill="#FFC700">
+    <rect x="7.8" y="18.5" width="3.4" height="17" rx="1.7" />
+    <rect x="20.8" y="18.5" width="3.4" height="17" rx="1.7" />
+    <rect x="39.8" y="18.5" width="3.4" height="17" rx="1.7" />
+    <rect x="52.8" y="18.5" width="3.4" height="17" rx="1.7" />
+  </g>
+</svg>
