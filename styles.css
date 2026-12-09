@@ -122,27 +122,30 @@ ul, ol {
 
 .station-nav__brand {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   color: var(--accent);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .station-nav__links {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  min-width: 0;
 }
 
 .station-nav__links a {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.62rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--fg-muted);
-  padding: 6px 0;
+  padding: 10px 0;
+  white-space: nowrap;
   transition: color 0.15s ease;
 }
 
@@ -154,15 +157,15 @@ ul, ol {
 .theme-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 8px;
+  gap: 5px;
+  padding: 6px 7px;
   background-color: transparent;
   color: var(--fg);
   border: 1px solid var(--line-strong);
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   cursor: pointer;
   white-space: nowrap;
@@ -216,12 +219,15 @@ ul, ol {
   border-color: var(--accent);
 }
 
-@media (max-width: 379px) {
+@media (max-width: 419px) {
   .theme-toggle__swatch {
     display: none;
   }
+  .station-nav__inner {
+    gap: 6px;
+  }
   .station-nav__links {
-    gap: 8px;
+    gap: 7px;
   }
 }
 
@@ -408,7 +414,7 @@ ul, ol {
 
 .ticket__departure-time {
   font-family: var(--font-display);
-  font-size: clamp(3.8rem, 17vw, 6.2rem);
+  font-size: clamp(3.2rem, 15.5vw, 6.2rem);
   line-height: 0.86;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
@@ -465,13 +471,37 @@ ul, ol {
   border-bottom: 1px solid var(--line);
 }
 
-.ticket__field:nth-last-child(-n+2) {
-  border-bottom: none;
-}
-
 .ticket__field--wide {
   grid-column: 1 / -1;
   padding-right: 0;
+}
+
+.ticket__field--fare {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0 12px;
+  border-bottom: none;
+}
+
+.ticket__field--fare dt {
+  margin-bottom: 0;
+}
+
+.ticket__field--fare .ticket__fare-val {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 7vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+
+[data-theme="light"] .ticket__field--fare .ticket__fare-val {
+  background-color: var(--accent);
+  color: var(--on-accent);
+  padding: 3px 10px 2px;
 }
 
 .ticket__field dt {
@@ -1141,6 +1171,7 @@ ul, ol {
   flex-direction: column;
   gap: 3px;
   padding-bottom: 2px;
+  min-width: 0;
 }
 
 .menu-stop__course {
@@ -1381,7 +1412,7 @@ ul, ol {
 
 .footer {
   margin-top: 64px;
-  padding-bottom: 24px;
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
   text-align: center;
 }
 
