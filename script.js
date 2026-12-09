@@ -115,6 +115,8 @@
   const boardRows = Array.from(document.querySelectorAll('.board-row'));
   const menuStops = Array.from(document.querySelectorAll('.menu-stop'));
   const departedItems = Array.from(document.querySelectorAll('.departed-item'));
+  const departedCounter = document.getElementById('departed-counter');
+  const departedIntro = document.getElementById('departed-intro');
 
   const defaultLabels = new Map();
   boardRows.forEach((row) => {
@@ -151,14 +153,47 @@
   }
 
   function updateDepartedTrains(nowMs) {
-    // Se si apre la pagina il pomeriggio del 31 dicembre, aggiorna lo stato reale dei fusi orari anticipati
-    if (nowMs >= NYE_DAY_START && nowMs < EVENT_WINDOW_START) {
-      departedItems.forEach((item) => {
-        const stopMs = Date.parse(item.dataset.time);
-        const statusEl = item.querySelector('.departed-item__status');
-        if (!statusEl || Number.isNaN(stopMs)) return;
-        statusEl.textContent = nowMs >= stopMs ? 'GIÀ PARTITO' : 'TRA POCO';
-      });
+    const isNyeOrAfter = nowMs >= NYE_DAY_START;
+    let departedCount = 0;
+    let nextMarked = false;
+
+    departedItems.forEach((item) => {
+      const stopMs = Date.parse(item.dataset.time);
+      const statusEl = item.querySelector('.departed-item__status');
+      item.classList.remove('is-departed', 'is-next');
+
+      if (!statusEl || Number.isNaN(stopMs)) return;
+
+      if (nowMs >= stopMs) {
+        departedCount += 1;
+        item.classList.add('is-departed');
+        statusEl.textContent = 'PARTITO';
+      } else if (isNyeOrAfter && !nextMarked) {
+        nextMarked = true;
+        item.classList.add('is-next');
+        statusEl.textContent = 'PROSSIMO';
+      } else if (isNyeOrAfter) {
+        statusEl.textContent = 'IN ARRIVO';
+      } else {
+        statusEl.textContent = 'IN PROGRAMMA';
+      }
+    });
+
+    if (departedCounter) {
+      departedCounter.textContent = `${departedCount} / ${departedItems.length} PARTITI`;
+    }
+
+    if (departedIntro) {
+      if (departedCount === 0) {
+        departedIntro.textContent =
+          "I fusi orari in cui l'anno nuovo arriverà prima che noi stappiamo la prima bottiglia.";
+      } else if (departedCount < departedItems.length) {
+        departedIntro.textContent =
+          "Dall'altra parte del mondo qualcuno è già nel 2027 — gli altri ci arrivano prima di noi.";
+      } else {
+        departedIntro.textContent =
+          "Dove l'anno nuovo è già arrivato prima che noi stappiamo la prima bottiglia.";
+      }
     }
   }
 
