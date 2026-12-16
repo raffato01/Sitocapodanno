@@ -102,6 +102,10 @@
     li.task.stop .what strong { font-family: var(--mono); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
     li.task.now { box-shadow: inset 4px 0 0 var(--accent); background: var(--accent-tint); margin: 0 -10px; padding: 0 10px 0 14px; }
     li.task.now .what strong::before { content: 'ADESSO · '; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; color: var(--accent); }
+    .spesa-card { margin-top: 10px; min-height: 0; }
+    ol.tasks.spesa { border-top: 0; margin-top: 0; }
+    ol.tasks.spesa li.task { grid-template-columns: 1fr 44px; }
+    .qty { font-family: var(--mono); font-weight: 700; color: var(--fg); font-size: 13.5px; }
     .next-day { display: block; margin: 24px 0 0; padding: 14px; border: 1px solid var(--line); text-decoration: none; font-family: var(--mono); font-size: 13px; border-radius: 2px; }
 
     /* ricetta */
@@ -243,25 +247,27 @@
         src: ['Focaccia genovese – GialloZafferano', 'https://www.giallozafferano.com/recipes/focaccia-fugassa-alla-genovese-genoa-style-focaccia.html']
       },
       pane: {
-        title: 'Pane di semola', stop: 'Pane di bordo · tutta la sera', dose: '1 pagnotta, circa 1 kg', g: ['bimby', 'forno'],
-        intro: 'Biga il 30 pomeriggio, cottura il 31 mattina. Dosi nostre, con la semola rimacinata della spesa.',
+        title: 'Pane di semola', stop: 'Pane di bordo · tutta la sera', dose: '2 filoni, circa 700 g', g: ['bimby', 'frigo', 'forno'],
+        intro: 'Si impasta il 30 pomeriggio e lievita in frigo tutta la notte; il 31 mattina si formano i filoni e si cuoce dopo la focaccia.',
         ing: [
-          ['150 g', 'farina 00 (biga)'], ['75 g', 'acqua (biga)'], ['1 g', 'lievito di birra fresco (biga)'],
-          ['500 g', 'semola di grano duro rimacinata'], ['340 g', 'acqua (impasto)'],
-          ['2,5 g', 'lievito di birra fresco (impasto)'], ['1 cucchiaino', 'malto o miele'], ['12 g', 'sale']
+          ['500 g', 'semola di grano duro rimacinata, più quella per spolverare'], ['300 g', 'acqua, metà tiepida'],
+          ['5 g', 'lievito di birra fresco'], ['7 g', 'sale']
         ],
         steps: [
-          '30 dicembre · biga, ore 14:00',
-          'Sciogli 1 g di lievito nei 75 g d\'acqua, aggiungi la farina 00 e mescola appena: deve restare grezza, non liscia.',
-          'Lasciala 1 ora coperta a temperatura ambiente, poi in frigo fino a domattina.',
-          '31 dicembre · impasto',
-          '07:30 · Tira fuori la biga dal frigo.',
-          '08:00 · Bimby: biga a pezzi, acqua, lievito e malto 1 min./vel. 3. Aggiungi la semola: 2 min./spiga. Aggiungi il sale: 2 min./spiga.',
-          'Metti l\'impasto in una ciotola unta, coperto, e lascialo lievitare circa 3 ore (deve raddoppiare).',
-          '11:00 · Rovescialo sul piano spolverato di semola, dagli forma di palla tirando la superficie e mettilo su carta forno. Lievita altri 45 minuti, coperto.',
-          '11:45 · Forno statico a 240° con un pentolino d\'acqua sul fondo. Fai un taglio in superficie e inforna per 15 minuti, poi abbassa a 200° per altri 35 minuti.',
-          'Fallo raffreddare su una griglia per almeno 1 ora prima di tagliarlo.'
-        ]
+          '30 dicembre · impasto, ore 14:00',
+          'Sciogli il lievito in un po\' dell\'acqua tiepida.',
+          'Bimby: semola, acqua con il lievito e metà dell\'acqua rimasta: 2 min./spiga. Aggiungi il sale e, a filo dal foro, l\'acqua che resta: altri 2 min./spiga, finché è liscio ed elastico.',
+          'Fai una palla, metti in una ciotola coperta e lasciala 2 ore al riparo (anche nel forno spento).',
+          '16:00 · Metti la ciotola in frigo fino a domattina (16–18 ore).',
+          '31 dicembre · mattina',
+          '09:30 · Tira fuori l\'impasto e lascialo 1 ora a temperatura ambiente.',
+          '10:30 · Dividilo in due, schiaccia ogni pezzo, arrotolalo e forma un filone lungo.',
+          'Metti i filoni con la chiusura sotto su una teglia con carta forno, spolvera di semola, copri e lascia lievitare circa 1 ora.',
+          '11:45 · Forno statico a 220° con una ciotola di metallo piena d\'acqua sul fondo (la focaccia è appena uscita). Spolvera ancora di semola e fai dei tagli profondi 1 cm.',
+          'Cuoci circa 20 minuti, togli la ciotola d\'acqua, abbassa a 180° e cuoci altri 5–6 minuti.',
+          'Fai raffreddare su una griglia prima di tagliare.'
+        ],
+        src: ['Pane di semola rimacinata a lunga lievitazione – Cucina prediletta (GialloZafferano)', 'https://blog.giallozafferano.it/cucinaprediletta/pane-di-semola-rimacinata/']
       },
       ravioli: {
         title: 'Ravioli al ragù', stop: '22:00 · Varsavia · primo', dose: '1 kg di ravioli', g: ['fuoco'],
@@ -454,10 +460,11 @@
       { id: 'd30', date: '2026-12-30', short: '30 dic', kicker: 'Mercoledì', title: '30 dicembre', note: 'Tutto quello che può aspettare un giorno in frigo.', tasks: [
         { t: '09:00', w: 'Spesa del fresco', d: 'Cotechino, costine, macinato, ravioli, verdure, panna, lievito, fillo.', g: [] },
         { t: '10:00', w: 'Sfoglia dei pastéis', d: 'Impasto, tre giri di margarina e cilindro in frigo. Circa 1 ora.', g: ['bimby', 'frigo'], r: 'pasteis' },
-        { t: '14:00', w: 'Biga del pane di semola', d: '1 ora fuori, poi in frigo fino a domattina.', g: ['frigo'], r: 'pane' },
+        { t: '14:00', w: 'Impasto del pane di semola', d: 'Riposa 2 ore coperto, poi va in frigo.', g: ['bimby'], r: 'pane' },
         { t: '14:30', w: 'Ragù sul fuoco', d: '2 ore a fuoco minimo, poi in frigo.', g: ['fuoco', 'frigo'], r: 'ravioli' },
         { t: '15:00', w: 'Hummus', d: 'Nella ciotola, in frigo.', g: ['bimby', 'frigo'], r: 'hummus' },
         { t: '15:30', w: 'Salsa barbecue', d: 'In un barattolo, in frigo.', g: ['fuoco', 'frigo'], r: 'bbq' },
+        { t: '16:00', w: 'Pane di semola in frigo', d: 'Fino a domattina.', g: ['frigo'], r: 'pane' },
         { t: '16:30', w: 'Lenticchie al sugo', d: 'Il giorno dopo sono più buone. In frigo.', g: ['bimby', 'frigo'], r: 'lenticchie' },
         { t: '17:30', w: 'Ripieno dei samosa', d: 'Patate e piselli speziati, freddi in frigo.', g: ['fuoco', 'frigo'], r: 'samosa' },
         { t: '18:00', w: 'Kompot', d: 'Bollito 10 minuti, filtrato, in frigo.', g: ['fuoco', 'frigo'], r: 'varsavia' },
@@ -465,14 +472,13 @@
         { t: '', w: 'Tavola per 11', d: 'Sedie, tovaglia; conta piatti, bicchieri, posate e calici da spumante.', g: [] },
         { t: '', w: 'Zona fuochi', d: 'Spazio libero all\'aperto, secchio d\'acqua, accendino lungo.', g: [] }
       ]},
-      { id: 'd31', date: '2026-12-31', short: '31 giorno', kicker: 'Giovedì', title: '31 · giorno', note: 'Il forno lavora a turni: pane, pastéis, costine, salatini.', tasks: [
-        { t: '07:30', w: 'Biga fuori dal frigo', d: '', g: ['frigo'], r: 'pane' },
-        { t: '08:00', w: 'Impasto del pane di semola', d: 'Poi lievita 3 ore.', g: ['bimby'], r: 'pane' },
+      { id: 'd31', date: '2026-12-31', short: '31 giorno', kicker: 'Giovedì', title: '31 · giorno', note: 'Il forno lavora a turni: focaccia, pane, pastéis, costine, salatini.', tasks: [
         { t: '08:15', w: 'Impasto della focaccia', d: 'Pieghe e stesura fino alle 10:30.', g: ['bimby'], r: 'focaccia' },
         { t: '09:00', w: 'Crema dei pastéis', d: 'Dose doppia. Pellicola a contatto, poi in frigo.', g: ['bimby', 'frigo'], r: 'pasteis' },
-        { t: '11:00', w: 'Forma la pagnotta', d: 'Lievita altri 45 minuti.', g: [], r: 'pane' },
+        { t: '09:30', w: 'Pane fuori dal frigo', d: '1 ora a temperatura ambiente.', g: ['frigo'], r: 'pane' },
+        { t: '10:30', w: 'Forma i due filoni', d: 'Lievitano circa 1 ora, coperti.', g: [], r: 'pane' },
         { t: '11:15', w: 'Focaccia in forno', d: '230°, circa 15–20 minuti.', g: ['forno'], r: 'focaccia' },
-        { t: '11:45', w: 'Pane in forno', d: 'Fino alle 12:35, poi a raffreddare su una griglia.', g: ['forno'], r: 'pane' },
+        { t: '11:45', w: 'Pane in forno', d: '220° con la ciotola d\'acqua, circa 25 minuti. Poi su una griglia.', g: ['forno'], r: 'pane' },
         { t: '13:00', w: 'Pastéis: fodera e riempi', d: '24 stampini.', g: [], r: 'pasteis' },
         { t: '13:15', w: 'Pastéis in forno', d: 'Forno al massimo, 12–15 minuti per teglia.', g: ['forno'], r: 'pasteis' },
         { t: '14:30', w: 'Costine: prima cottura', d: 'Chiuse nell\'alluminio, 150° per 2 ore.', g: ['forno'], r: 'costine' },
@@ -514,11 +520,21 @@
       ]}
     ];
 
+    /* ====================== SPESA ======================
+       Copia della lista della spesa, divisa per quando comprare. */
+    var SPESA = [{"id": "s4", "w": "Cotechino fresco", "q": "1 da circa 1 kg", "when": "Prenota subito", "dove": "Macelleria", "per": "Mezzanotte"}, {"id": "s5", "w": "Ravioli di carne SENZA formaggio nel ripieno", "q": "1 kg", "when": "Prenota subito", "dove": "Pastificio", "per": "Primo (ritiro 30 o 31 mattina)"}, {"id": "s6", "w": "Cannoni sparacoriandoli (coriandoli di carta)", "q": "11", "when": "Entro 22 dic", "dove": "Online", "per": "Mezzanotte"}, {"id": "s7", "w": "Stampa passaporti sui fogli colorati, solo nero: 6 fogli A4 fronte e retro", "q": "12 passaporti", "when": "Entro 22 dic", "dove": "Copisteria", "per": "Passaporti"}, {"id": "s8", "w": "Stelline", "q": "1-2 confezioni", "when": "27-29 dic", "dove": "Negozio fuochi", "per": "Fuochi delle 00:10"}, {"id": "s9", "w": "Fontane da terra (categoria F2)", "q": "4-6", "when": "27-29 dic", "dove": "Negozio fuochi", "per": "Fuochi delle 00:10"}, {"id": "s10", "w": "Pasta sfoglia in rotolo (per i salatini)", "q": "2 rotoli", "when": "30 dic", "dove": "Supermercato", "per": "Salatini"}, {"id": "s11", "w": "Costine di maiale", "q": "1,3 kg", "when": "30 dic", "dove": "Macelleria", "per": "Costine glassate"}, {"id": "s12", "w": "Wurstel", "q": "1 confezione", "when": "27-29 dic", "dove": "Supermercato", "per": "Salatini"}, {"id": "s13", "w": "Macinato misto", "q": "300 g", "when": "30 dic", "dove": "Macelleria", "per": "Ragù"}, {"id": "s14", "w": "Insalata russa pronta", "q": "2 vaschette piccole", "when": "30 dic", "dove": "Supermercato", "per": "Antipasti, per chi non ama l'hummus"}, {"id": "s15", "w": "Prosciutto cotto", "q": "100 g", "when": "30 dic", "dove": "Supermercato", "per": "Salatini (girelle)"}, {"id": "s16", "w": "Semi di sesamo e di papavero", "q": "1 bustina ciascuno", "when": "27-29 dic", "dove": "Supermercato", "per": "Salatini"}, {"id": "s17", "w": "Finocchi", "q": "2", "when": "30 dic", "dove": "Supermercato", "per": "Verdure crude per l'hummus"}, {"id": "s18", "w": "Peperoni (rosso e giallo)", "q": "2", "when": "30 dic", "dove": "Supermercato", "per": "Verdure crude per l'hummus"}, {"id": "s19", "w": "Patate", "q": "1,5 kg", "when": "27-29 dic", "dove": "Supermercato", "per": "Samosa, purè"}, {"id": "s20", "w": "Carote", "q": "800 g", "when": "27-29 dic", "dove": "Supermercato", "per": "Verdure crude per l'hummus, coleslaw, ragù, lenticchie"}, {"id": "s21", "w": "Cipolle", "q": "4", "when": "27-29 dic", "dove": "Supermercato", "per": "Samosa, ragù, lenticchie, salsa barbecue"}, {"id": "s22", "w": "Sedano", "q": "1 cespo", "when": "27-29 dic", "dove": "Supermercato", "per": "Verdure crude, ragù, lenticchie"}, {"id": "s23", "w": "Aglio", "q": "1 testa", "when": "27-29 dic", "dove": "Supermercato", "per": "Varie"}, {"id": "s24", "w": "Limoni", "q": "5", "when": "27-29 dic", "dove": "Supermercato", "per": "Hummus, coleslaw, pastéis, bevande"}, {"id": "s25", "w": "Mele", "q": "2", "when": "27-29 dic", "dove": "Supermercato", "per": "Kompot"}, {"id": "s26", "w": "Cavolo cappuccio", "q": "250 g", "when": "30 dic", "dove": "Supermercato", "per": "Coleslaw"}, {"id": "s27", "w": "Rosmarino e salvia", "q": "1 mazzetto ciascuno", "when": "30 dic", "dove": "Supermercato", "per": "Lenticchie al sugo"}, {"id": "s28", "w": "Uova", "q": "12", "when": "27-29 dic", "dove": "Supermercato", "per": "Crema dei pastéis (10 tuorli)"}, {"id": "s29", "w": "Latte intero", "q": "1 L", "when": "30 dic", "dove": "Supermercato", "per": "Purè, crema dei pastéis"}, {"id": "s30", "w": "Burro", "q": "125 g", "when": "27-29 dic", "dove": "Supermercato", "per": "Purè"}, {"id": "s31", "w": "Margarina vegetale", "q": "250 g", "when": "27-29 dic", "dove": "Supermercato", "per": "Sfoglia dei pastéis fatta in casa, stampini"}, {"id": "s32", "w": "Piselli surgelati", "q": "1 busta piccola (ne servono 100 g)", "when": "27-29 dic", "dove": "Supermercato", "per": "Samosa"}, {"id": "s33", "w": "Frutti di bosco surgelati", "q": "500 g", "when": "27-29 dic", "dove": "Supermercato", "per": "Kompot"}, {"id": "s34", "w": "Ceci cotti", "q": "2 barattoli (400 g sgocciolati)", "when": "27-29 dic", "dove": "Supermercato", "per": "Hummus"}, {"id": "s35", "w": "Tahina", "q": "1 vasetto", "when": "27-29 dic", "dove": "Supermercato", "per": "Hummus"}, {"id": "s36", "w": "Lenticchie secche", "q": "300 g", "when": "27-29 dic", "dove": "Supermercato", "per": "Lenticchie al sugo"}, {"id": "s37", "w": "Passata di pomodoro", "q": "1 kg", "when": "27-29 dic", "dove": "Supermercato", "per": "Ragù, lenticchie al sugo"}, {"id": "s38", "w": "Maionese", "q": "1 vasetto piccolo (100 g)", "when": "27-29 dic", "dove": "Supermercato", "per": "Coleslaw"}, {"id": "s39", "w": "Cetriolini sottaceto", "q": "1 vasetto piccolo", "when": "27-29 dic", "dove": "Supermercato", "per": "Shot di vodka"}, {"id": "s40", "w": "Ketchup", "q": "250 g", "when": "27-29 dic", "dove": "Supermercato", "per": "Salsa barbecue fatta in casa"}, {"id": "s41", "w": "Farina 00", "q": "1 kg", "when": "27-29 dic", "dove": "Supermercato", "per": "Focaccia, sfoglia e crema dei pastéis"}, {"id": "s42", "w": "Farina manitoba", "q": "250 g", "when": "27-29 dic", "dove": "Supermercato", "per": "Focaccia"}, {"id": "s43", "w": "Semola di grano duro rimacinata", "q": "1 kg (ne servono 500 g + quella per spolverare)", "when": "27-29 dic", "dove": "Supermercato", "per": "Pane di semola"}, {"id": "s44", "w": "Lievito di birra fresco", "q": "1 cubetto (25 g)", "when": "27-29 dic", "dove": "Supermercato", "per": "Focaccia (18 g), pane di semola (5 g)"}, {"id": "s45", "w": "Zucchero semolato", "q": "1 kg", "when": "27-29 dic", "dove": "Supermercato", "per": "Crema dei pastéis (300 g), kompot, coleslaw"}, {"id": "s46", "w": "Zucchero di canna", "q": "100 g", "when": "27-29 dic", "dove": "Supermercato", "per": "Costine"}, {"id": "s47", "w": "Olio extravergine d'oliva", "q": "1 L", "when": "27-29 dic", "dove": "Supermercato", "per": "Varie"}, {"id": "s48", "w": "Spezie se mancano: garam masala, curcuma, peperoncino, paprika dolce, piccante e affumicata, cumino, aglio e senape in polvere, pepe nero, cannella in stecca, noce moscata, alloro", "q": "1 ciascuna", "when": "27-29 dic", "dove": "Supermercato", "per": "Varie"}, {"id": "s49", "w": "Cavolo viola", "q": "250 g", "when": "30 dic", "dove": "Supermercato", "per": "Coleslaw"}, {"id": "s50", "w": "Yogurt bianco naturale", "q": "200 g", "when": "30 dic", "dove": "Supermercato", "per": "Coleslaw"}, {"id": "s51", "w": "Senape di Digione", "q": "1 vasetto", "when": "27-29 dic", "dove": "Supermercato", "per": "Coleslaw, salsa barbecue"}, {"id": "s52", "w": "Aceto di mele", "q": "1 bottiglia", "when": "27-29 dic", "dove": "Supermercato", "per": "Coleslaw, salsa barbecue"}, {"id": "s53", "w": "Erba cipollina", "q": "1 mazzetto", "when": "30 dic", "dove": "Supermercato", "per": "Coleslaw"}, {"id": "s54", "w": "Sciroppo d'acero", "q": "90 g (1 bottiglietta)", "when": "27-29 dic", "dove": "Supermercato", "per": "Salsa barbecue"}, {"id": "s55", "w": "Salsa Worcestershire", "q": "1 bottiglietta", "when": "27-29 dic", "dove": "Supermercato", "per": "Salsa barbecue"}, {"id": "s56", "w": "Panna fresca da cucina", "q": "500 g", "when": "30 dic", "dove": "Supermercato", "per": "Crema dei pastéis (Bimby)"}, {"id": "s57", "w": "Pasta fillo", "q": "1 confezione (circa 250 g)", "when": "30 dic", "dove": "Supermercato", "per": "Samosa al forno"}, {"id": "s58", "w": "Malto d'orzo (o miele)", "q": "10 g", "when": "27-29 dic", "dove": "Supermercato", "per": "Focaccia"}, {"id": "s59", "w": "Pandoro", "q": "1", "when": "27-29 dic", "dove": "Supermercato", "per": "Dolce"}, {"id": "s60", "w": "Birre 33 cl", "q": "18-24", "when": "27-29 dic", "dove": "Supermercato", "per": "Bevande"}, {"id": "s61", "w": "Bibite: cola, aranciata, acqua tonica", "q": "5-6 da 1,5 L", "when": "27-29 dic", "dove": "Supermercato", "per": "Bevande"}, {"id": "s62", "w": "Acqua naturale e frizzante", "q": "8 L", "when": "27-29 dic", "dove": "Supermercato", "per": "Bevande"}, {"id": "s63", "w": "Spumante", "q": "3 bottiglie", "when": "27-29 dic", "dove": "Supermercato", "per": "Brindisi di mezzanotte"}, {"id": "s64", "w": "Vodka", "q": "1 bottiglia", "when": "27-29 dic", "dove": "Supermercato", "per": "Shot a Varsavia"}, {"id": "s65", "w": "Ghiaccio", "q": "2-3 sacchetti", "when": "31 mattina", "dove": "Supermercato", "per": "Liquori"}, {"id": "s66", "w": "Vaschette di alluminio", "q": "10-15", "when": "27-29 dic", "dove": "Supermercato", "per": "Forno"}, {"id": "s67", "w": "Carta forno e stagnola", "q": "1 rotolo ciascuno", "when": "27-29 dic", "dove": "Supermercato", "per": "Forno"}, {"id": "s68", "w": "Stampini da muffin (se non li hai)", "q": "2 teglie da 12", "when": "27-29 dic", "dove": "Supermercato", "per": "Pastéis de nata"}, {"id": "s69", "w": "Tovaglioli", "q": "100", "when": "27-29 dic", "dove": "Supermercato", "per": "Tavola"}, {"id": "s70", "w": "Sacchi spazzatura (vetro, plastica, indifferenziato)", "q": "1 rotolo per tipo", "when": "27-29 dic", "dove": "Supermercato", "per": "Pulizia"}, {"id": "s71", "w": "Segnabicchieri o nastro con i nomi", "q": "11", "when": "27-29 dic", "dove": "Supermercato", "per": "Bicchieri"}];
+    var SPESA_WHEN = ['Prenota subito', 'Entro 22 dic', '27-29 dic', '30 dic', '31 mattina'];
+
     /* ====================== STATO ====================== */
     var KEY = 'mx-regia-v2';
     var done = {};
     try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { done = {}; }
     function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+    var SKEY = 'mx-spesa-v1';
+    var got = {};
+    try { got = JSON.parse(localStorage.getItem(SKEY) || '{}') || {}; } catch (e) { got = {}; }
+    function saveGot() { try { localStorage.setItem(SKEY, JSON.stringify(got)); } catch (e) {} }
+    function spesaCount() { var n = 0; SPESA.forEach(function (it) { if (got[it.id]) n++; }); return [n, SPESA.length]; }
 
     var TAGNAME = { forno: 'Forno', bimby: 'Bimby', fuoco: 'Fornello', frigo: 'Frigo' };
     var app = document.getElementById('app');
@@ -566,6 +582,7 @@
       var html = '<a class="chip home' + (active === 'home' ? ' on' : '') + '" href="#">⌂ Regia</a>';
       if (cur) html += '<a class="chip now" href="#g/' + cur.day.id + '/' + cur.key + '">Adesso ↓</a>';
       PLAN.forEach(function (d) { html += '<a class="chip' + (active === d.id ? ' on' : '') + '" href="#g/' + d.id + '">' + esc(d.short) + '</a>'; });
+      html += '<a class="chip' + (active === 'spesa' ? ' on' : '') + '" href="#spesa">Spesa</a>';
       html += '<a class="chip' + (active === 'ricette' ? ' on' : '') + '" href="#ricette">Ricette</a>';
       bar.innerHTML = html;
     }
@@ -582,7 +599,7 @@
       var cur = currentItem();
       var html = '<header class="top"><div class="kicker">Mezzanotte Express · Solo per la squadra</div>' +
         '<h1>Regia di <span>bordo</span></h1>' +
-        '<p class="intro">Scegli il giorno e spunta quello che è fatto. Tocca un compito per aprire la ricetta, con le nostre dosi. Le spunte restano salvate su questo telefono, non su quello degli altri.</p></header>';
+        '<p class="intro">Scegli il giorno e spunta quello che è fatto. Tocca un compito per aprire la ricetta, con le nostre dosi. Sotto i giorni trovi la lista della spesa e le ricette. Le spunte restano salvate su questo telefono, non su quello degli altri.</p></header>';
       if (cur) {
         html += '<a class="now-card" href="#g/' + cur.day.id + '/' + cur.key + '"><div class="k">ADESSO · ' + esc(cur.day.short.toUpperCase()) + ' · ' + esc(cur.task.t) + '</div>' +
           '<div class="t">' + esc(cur.task.w) + '</div>' + (cur.task.d ? '<div class="d">' + esc(cur.task.d) + '</div>' : '') + '</a>';
@@ -592,7 +609,29 @@
         return '<a class="day-card" href="#g/' + d.id + '"><div><div class="d1">' + esc(d.kicker) + '</div><div class="d2">' + esc(d.title) + '</div><div class="d3">' + esc(d.note) + '</div></div>' +
           '<div><div class="progress"><i style="width:' + Math.round(100 * c[0] / c[1]) + '%"></i></div><div class="progress-label">' + c[0] + '/' + c[1] + ' fatti</div></div></a>';
       }).join('') + '</div>';
+      var sc = spesaCount();
+      html += '<a class="day-card spesa-card" href="#spesa"><div><div class="d1">Prima della partenza</div><div class="d2">Lista della spesa</div><div class="d3">Divisa per quando comprare: prenotazioni, 27–29, 30 dicembre, 31 mattina.</div></div>' +
+        '<div><div class="progress"><i style="width:' + Math.round(100 * sc[0] / sc[1]) + '%"></i></div><div class="progress-label">' + sc[0] + '/' + sc[1] + ' presi</div></div></a>';
       html += '<h2 class="sec">Ricette</h2>' + recipeList();
+      app.innerHTML = html;
+    }
+
+    function viewSpesa() {
+      renderBar('spesa');
+      var sc = spesaCount();
+      var html = '<header class="day-head"><div class="kicker">Prima della partenza</div><h1>Lista della spesa</h1>' +
+        '<p class="day-note">Spunta quello che hai preso. Come per i compiti, le spunte restano su questo telefono.</p><div class="count" id="scount">' + sc[0] + '/' + sc[1] + ' presi</div></header>';
+      SPESA_WHEN.forEach(function (w) {
+        var list = SPESA.filter(function (it) { return it.when === w; });
+        if (!list.length) return;
+        html += '<h3 class="part">' + esc(w) + ' · ' + list.length + '</h3><ol class="tasks spesa">';
+        list.forEach(function (it) {
+          html += '<li class="task' + (got[it.id] ? ' done' : '') + '" data-sid="' + it.id + '">' +
+            '<div class="what"><strong>' + esc(it.w) + '</strong><span class="detail"><b class="qty">' + esc(it.q) + '</b> · ' + esc(it.per) + '</span><span class="tags"><span class="tag">' + esc(it.dove) + '</span></span></div>' +
+            '<label class="tick"><input type="checkbox" aria-label="Preso: ' + esc(it.w) + '"' + (got[it.id] ? ' checked' : '') + ' /></label></li>';
+        });
+        html += '</ol>';
+      });
       app.innerHTML = html;
     }
 
@@ -668,10 +707,11 @@
     function route() {
       var h = decodeURIComponent(location.hash.replace(/^#/, ''));
       var p = h.split('/');
-      document.body.setAttribute('data-view', p[0] === 'g' || p[0] === 'r' || p[0] === 'ricette' ? p[0] : 'home');
+      document.body.setAttribute('data-view', ['g', 'r', 'ricette', 'spesa'].indexOf(p[0]) >= 0 ? p[0] : 'home');
       if (p[0] === 'g') viewDay(p[1], p[2]);
       else if (p[0] === 'r') viewRecipe(p[1]);
       else if (p[0] === 'ricette') viewRecipes();
+      else if (p[0] === 'spesa') viewSpesa();
       else viewHome();
       if (!(p[0] === 'g' && p[2])) window.scrollTo(0, 0);
     }
@@ -679,6 +719,15 @@
     app.addEventListener('change', function (e) {
       if (e.target.type !== 'checkbox') return;
       var li = e.target.closest('li.task');
+      var sid = li.getAttribute('data-sid');
+      if (sid) {
+        if (e.target.checked) got[sid] = 1; else delete got[sid];
+        li.classList.toggle('done', e.target.checked);
+        saveGot();
+        var sc = spesaCount(), se = document.getElementById('scount');
+        if (se) se.textContent = sc[0] + '/' + sc[1] + ' presi';
+        return;
+      }
       var key = li.getAttribute('data-key');
       if (e.target.checked) done[key] = 1; else delete done[key];
       li.classList.toggle('done', e.target.checked);
@@ -690,8 +739,8 @@
     });
 
     document.getElementById('reset').addEventListener('click', function () {
-      if (!confirm('Azzero tutte le spunte su questo telefono?')) return;
-      done = {}; save(); route();
+      if (!confirm('Azzero tutte le spunte su questo telefono (compiti e spesa)?')) return;
+      done = {}; save(); got = {}; saveGot(); route();
     });
 
     window.addEventListener('hashchange', route);
@@ -699,7 +748,7 @@
     // ogni minuto aggiorna la riga "adesso" (solo su home e giorni, senza spostare la pagina)
     setInterval(function () {
       var p = location.hash.replace(/^#/, '').split('/');
-      if (p[0] === 'r' || p[0] === 'ricette') return;
+      if (p[0] === 'r' || p[0] === 'ricette' || p[0] === 'spesa') return;
       var y = window.scrollY; route(); window.scrollTo(0, y);
     }, 60000);
   </script>
