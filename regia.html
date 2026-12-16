@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#111111" />
   <title>Regia · Mezzanotte Express</title>
@@ -21,259 +21,523 @@
       --bg: #111111;
       --fg: #F2F0E9;
       --accent: #FFC700;
-      --muted: rgba(242, 240, 233, 0.64);
-      --dim: rgba(242, 240, 233, 0.38);
-      --line: rgba(242, 240, 233, 0.22);
-      --tint: rgba(242, 240, 233, 0.04);
-      --accent-tint: rgba(255, 199, 0, 0.11);
+      --muted: rgba(242, 240, 233, 0.66);
+      --dim: rgba(242, 240, 233, 0.4);
+      --line: rgba(242, 240, 233, 0.2);
+      --tint: rgba(242, 240, 233, 0.045);
+      --accent-tint: rgba(255, 199, 0, 0.12);
       --display: 'Anton', Impact, 'Arial Narrow', sans-serif;
       --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
       --body: 'Archivo', -apple-system, 'Helvetica Neue', sans-serif;
       --gutter: clamp(16px, 4.5vw, 32px);
     }
     * { box-sizing: border-box; }
-    html { scroll-padding-top: 112px; }
-    body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.45; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.45; -webkit-text-size-adjust: 100%; padding-bottom: env(safe-area-inset-bottom); }
+    a { color: inherit; }
     .wrap { max-width: 760px; margin: 0 auto; padding: 0 var(--gutter); }
-
-    header.top { padding: 28px 0 18px; border-bottom: 1px solid var(--line); }
     .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-    h1 { font-family: var(--display); font-weight: 400; font-size: clamp(44px, 12vw, 72px); line-height: .95; margin: 8px 0 10px; letter-spacing: .01em; }
-    h1 span { color: var(--accent); }
-    .intro { color: var(--muted); max-width: 56ch; margin: 0; }
-
-    nav.days { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
-    nav.days .wrap { display: flex; gap: 6px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; scrollbar-width: none; }
-    nav.days a { flex: 0 0 auto; font-family: var(--mono); font-size: 13px; text-decoration: none; color: var(--fg); border: 1px solid var(--line); padding: 7px 11px; border-radius: 2px; }
-    nav.days a .n { color: var(--muted); margin-left: 6px; }
-    nav.days a.now-btn { background: var(--accent); color: #111; border-color: var(--accent); font-weight: 700; }
-    nav.days a.now-btn[hidden] { display: none; }
-
-    .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 18px 0 0; font-family: var(--mono); font-size: 12px; color: var(--muted); }
     .tag { display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 2px 6px; border: 1px solid var(--line); border-radius: 2px; color: var(--muted); white-space: nowrap; }
     .tag.forno { color: #FF8A3D; border-color: rgba(255, 138, 61, .5); }
     .tag.bimby { color: #6FD3FF; border-color: rgba(111, 211, 255, .5); }
     .tag.fuoco { color: #FF6B6B; border-color: rgba(255, 107, 107, .5); }
     .tag.frigo { color: #B8E986; border-color: rgba(184, 233, 134, .5); }
-    .tag.casa { color: var(--muted); }
 
-    section.day { padding: 30px 0 8px; }
-    .day-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 2px solid var(--fg); padding-bottom: 8px; }
-    .day-head h2 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 8vw, 42px); line-height: 1; margin: 0; }
-    .day-head .count { font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
-    .day-note { color: var(--muted); margin: 10px 0 4px; font-size: 15px; }
+    /* barra in alto */
+    .bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+    .bar .wrap { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; scrollbar-width: none; }
+    .bar .wrap::-webkit-scrollbar { display: none; }
+    .chip { flex: 0 0 auto; font-family: var(--mono); font-size: 13px; text-decoration: none; color: var(--fg); border: 1px solid var(--line); padding: 7px 11px; border-radius: 2px; white-space: nowrap; }
+    .chip.on { border-color: var(--fg); }
+    .chip.home { font-weight: 700; }
+    .chip.now { background: var(--accent); color: #111; border-color: var(--accent); font-weight: 700; }
 
-    ol.tasks { list-style: none; margin: 0; padding: 0; }
-    li.task { border-bottom: 1px solid var(--line); }
-    li.task label { display: grid; grid-template-columns: 62px 1fr 28px; gap: 12px; align-items: start; padding: 13px 0; cursor: pointer; }
-    .time { font-family: var(--display); font-size: 24px; line-height: 1.05; }
-    .time.none { font-family: var(--mono); font-size: 13px; color: var(--dim); padding-top: 5px; }
-    .what { min-width: 0; }
+    /* home */
+    header.top { padding: 28px 0 8px; }
+    h1 { font-family: var(--display); font-weight: 400; font-size: clamp(44px, 12vw, 72px); line-height: .95; margin: 8px 0 10px; letter-spacing: .01em; }
+    h1 span { color: var(--accent); }
+    .intro { color: var(--muted); max-width: 56ch; margin: 0; }
+    .now-card { display: block; text-decoration: none; margin: 22px 0 0; padding: 16px; background: var(--accent); color: #111; border-radius: 2px; }
+    .now-card .k { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; font-weight: 700; }
+    .now-card .t { font-family: var(--display); font-size: 30px; line-height: 1.05; margin-top: 4px; }
+    .now-card .d { font-size: 14.5px; margin-top: 4px; }
+    .days { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 22px 0 0; }
+    .day-card { display: flex; flex-direction: column; justify-content: space-between; min-height: 148px; text-decoration: none; padding: 14px; border: 1px solid var(--line); border-radius: 2px; background: var(--tint); }
+    .day-card .d1 { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .day-card .d2 { font-family: var(--display); font-size: clamp(30px, 9vw, 44px); line-height: 1; margin-top: 4px; }
+    .day-card .d3 { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+    .progress { height: 4px; background: var(--line); margin-top: 12px; position: relative; }
+    .progress i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); }
+    .progress-label { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 6px; }
+    h2.sec { font-family: var(--display); font-weight: 400; font-size: 32px; line-height: 1; margin: 36px 0 0; padding-bottom: 8px; border-bottom: 2px solid var(--fg); }
+    ul.rlist { list-style: none; margin: 0; padding: 0; }
+    ul.rlist a { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: baseline; text-decoration: none; padding: 13px 0; border-bottom: 1px solid var(--line); }
+    ul.rlist .rt { font-weight: 600; }
+    ul.rlist .rs { display: block; font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; margin-top: 2px; }
+    ul.rlist .arrow { font-family: var(--mono); color: var(--accent); }
+
+    /* giorno */
+    .day-head { padding: 26px 0 0; }
+    .day-head h1 { font-size: clamp(38px, 10vw, 56px); margin-bottom: 6px; }
+    .day-note { color: var(--muted); margin: 0 0 10px; }
+    .count { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+    ol.tasks { list-style: none; margin: 14px 0 0; padding: 0; border-top: 2px solid var(--fg); }
+    li.task { border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 62px 1fr 44px; gap: 10px; align-items: start; }
+    .time { font-family: var(--display); font-size: 24px; line-height: 1.05; padding: 13px 0; }
+    .time.none { font-family: var(--mono); font-size: 12px; color: var(--dim); padding-top: 17px; }
+    .what { display: block; min-width: 0; padding: 13px 0; text-decoration: none; }
     .what strong { display: block; font-weight: 600; }
     .what .detail { display: block; color: var(--muted); font-size: 14.5px; margin-top: 2px; }
     .what .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
-    input[type=checkbox] { appearance: none; -webkit-appearance: none; width: 24px; height: 24px; margin: 2px 0 0; border: 1.5px solid var(--muted); border-radius: 2px; display: grid; place-content: center; cursor: pointer; background: transparent; }
+    .what .rpill { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--accent); }
+    a.what:active { opacity: .7; }
+    .tick { display: grid; place-items: center; padding: 12px 0; cursor: pointer; align-self: stretch; }
+    input[type=checkbox] { appearance: none; -webkit-appearance: none; width: 26px; height: 26px; margin: 0; border: 1.5px solid var(--muted); border-radius: 2px; display: grid; place-content: center; cursor: pointer; background: transparent; }
     input[type=checkbox]::after { content: ''; width: 12px; height: 7px; border-left: 2.5px solid #111; border-bottom: 2.5px solid #111; transform: rotate(-45deg) translate(1px, -1px); opacity: 0; }
     input[type=checkbox]:checked { background: var(--accent); border-color: var(--accent); }
     input[type=checkbox]:checked::after { opacity: 1; }
     li.task.done .what, li.task.done .time { opacity: .38; }
     li.task.done .what strong { text-decoration: line-through; }
-
-    li.task.stop { background: var(--tint); }
-    li.task.stop label { padding-left: 10px; padding-right: 10px; margin: 0 -10px; }
+    li.task.stop { background: var(--tint); margin: 0 -10px; padding: 0 10px; }
     li.task.stop .time { color: var(--accent); }
     li.task.stop .what strong { font-family: var(--mono); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-
-    li.task.now { box-shadow: inset 4px 0 0 var(--accent); background: var(--accent-tint); }
-    li.task.now label { padding-left: 14px; padding-right: 10px; margin: 0 -10px; }
+    li.task.now { box-shadow: inset 4px 0 0 var(--accent); background: var(--accent-tint); margin: 0 -10px; padding: 0 10px 0 14px; }
     li.task.now .what strong::before { content: 'ADESSO · '; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; color: var(--accent); }
+    .next-day { display: block; margin: 24px 0 0; padding: 14px; border: 1px solid var(--line); text-decoration: none; font-family: var(--mono); font-size: 13px; border-radius: 2px; }
+
+    /* ricetta */
+    .rec-head { padding: 26px 0 0; }
+    .rec-head h1 { font-size: clamp(38px, 10vw, 58px); margin-bottom: 8px; }
+    .rec-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; }
+    .rec-intro { color: var(--muted); margin: 14px 0 0; max-width: 60ch; }
+    .when { margin: 18px 0 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 2px; }
+    .when .k { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; color: var(--muted); }
+    .when a { display: flex; gap: 10px; text-decoration: none; padding: 5px 0; font-size: 15px; }
+    .when a b { font-family: var(--mono); font-weight: 700; color: var(--accent); white-space: nowrap; min-width: 92px; }
+    h3.part { font-family: var(--mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 30px 0 0; padding-bottom: 8px; border-bottom: 2px solid var(--fg); }
+    h4.sub { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 18px 0 4px; }
+    table.ing { width: 100%; border-collapse: collapse; }
+    table.ing td { padding: 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 15.5px; }
+    table.ing td.q { font-family: var(--mono); font-size: 14px; white-space: nowrap; padding-right: 14px; width: 1%; color: var(--fg); }
+    ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+    ol.steps li.st { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 8px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+    ol.steps li.st::before { content: counter(s); font-family: var(--display); font-size: 22px; line-height: 1.1; color: var(--accent); }
+    ol.steps li.grp { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 18px 0 4px; }
+    .note { margin: 22px 0 0; padding: 12px 14px; background: var(--tint); border-left: 3px solid var(--accent); font-size: 15px; }
+    .src { margin: 22px 0 0; font-size: 14px; color: var(--muted); }
+    .src a { color: var(--fg); }
 
     footer { padding: 34px 0 60px; color: var(--muted); font-size: 14px; }
+    footer button, .install button { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg); background: transparent; border: 1px solid var(--line); padding: 9px 12px; border-radius: 2px; cursor: pointer; margin-top: 12px; }
     .install[hidden], #install-btn[hidden] { display: none; }
-    .install { margin-top: 22px; }
-    .install__hint { font-family: var(--mono); font-size: 12px; color: var(--dim); margin: 10px 0 0; }
-    footer button { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg); background: transparent; border: 1px solid var(--line); padding: 9px 12px; border-radius: 2px; cursor: pointer; margin-top: 12px; }
+    .install { margin-top: 18px; padding: 14px; border: 1px solid var(--accent); border-radius: 2px; }
+    .install__label { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--accent); }
+    .install button { background: var(--accent); color: #111; border-color: var(--accent); font-weight: 700; font-size: 13px; padding: 11px 14px; }
+    .install__hint { font-family: var(--mono); font-size: 12px; color: var(--muted); margin: 10px 0 0; }
+    body:not([data-view="home"]) .install-wrap { display: none; }
   </style>
 </head>
 <body>
-  <header class="top">
-    <div class="wrap">
-      <div class="kicker">Mezzanotte Express · Solo per la squadra</div>
-      <h1>Regia di <span>bordo</span></h1>
-      <p class="intro">Chi fa cosa e quando, dal 29 dicembre all'una di notte. Spunta quello che è fatto: le spunte restano salvate su questo telefono, non su quello degli altri. Il 31 la riga gialla indica a che punto siamo.</p>
-      <div class="legend">
-        <span class="tag forno">Forno</span>
-        <span class="tag bimby">Bimby</span>
-        <span class="tag fuoco">Fornello</span>
-        <span class="tag frigo">Frigo</span>
-        <span class="tag casa">Casa</span>
-      </div>
-    </div>
-  </header>
-
-  <nav class="days" aria-label="Giorni">
-    <div class="wrap" id="daynav">
-      <a href="#" class="now-btn" id="go-now" hidden>Adesso ↓</a>
-    </div>
-  </nav>
-
-  <main class="wrap" id="plan"></main>
-
-  <footer class="wrap">
-    Gli ospiti sanno "partenza 20:00", ma i ritardatari ci sono sempre: l'aperitivo regge fino alle 21:00. Alle 21:30 c'è il punto di controllo. Se manca qualcuno, i ravioli slittano di 15 minuti, ma la mezzanotte non si sposta.
-    <br />
-    <button type="button" id="reset">Azzera le mie spunte</button>
+  <nav class="bar" aria-label="Navigazione"><div class="wrap" id="bar"></div></nav>
+  <div class="wrap install-wrap">
     <div class="install" id="install" hidden>
+      <div class="install__label">LA REGIA COME APP</div>
       <button type="button" id="install-btn" hidden>Installa la regia sul telefono ↓</button>
       <p class="install__hint" id="install-hint"></p>
     </div>
+  </div>
+  <main class="wrap" id="app"></main>
+  <footer class="wrap">
+    <span id="foot-text">Gli ospiti sanno "partenza 20:00", ma i ritardatari ci sono sempre: l'aperitivo regge fino alle 21:00. Alle 21:30 c'è il punto di controllo. Se manca qualcuno, i ravioli slittano di 15 minuti, ma la mezzanotte non si sposta.</span>
+    <br />
+    <button type="button" id="reset">Azzera le mie spunte</button>
   </footer>
 
   <script>
-    // t: orario (anche vuoto), w: cosa, d: dettaglio, g: tag, s: fermata del treno
+    /* ====================== RICETTE ======================
+       Dosi pensate per 11 persone, "tutti assaggiano tutto senza riempirsi".
+       Niente formaggio, niente frutta a guscio, niente fritto. */
+    var RECIPES = {
+      samosa: {
+        title: 'Samosa al forno', stop: '20:30 · Karachi · aperitivo', dose: 'circa 22 pezzi', g: ['fuoco', 'forno'],
+        intro: 'I samosa veri sono fritti e con la pasta fatta in casa: qui sono al forno, con la pasta fillo.',
+        ing: [
+          ['350 g', 'patate'], ['100 g', 'piselli surgelati'], ['1', 'cipolla'], ['1 spicchio', 'aglio'],
+          ['1 cucchiaino', 'garam masala'], ['½ cucchiaino', 'cumino'], ['½ cucchiaino', 'curcuma'],
+          ['1 pizzico', 'peperoncino'], ['q.b.', 'sale'], ['60 g circa', 'olio extravergine (cottura e pennello)'],
+          ['1 confezione', 'pasta fillo (circa 250 g)']
+        ],
+        steps: [
+          '30 dicembre · ripieno',
+          'Lessa le patate con la buccia per circa 25 minuti, pelale e tagliale a cubetti di 1 cm.',
+          'Sbollenta i piselli per 3 minuti e scolali.',
+          'In padella con 2 cucchiai d\'olio fai appassire cipolla e aglio tritati per 5 minuti. Aggiungi le spezie e mescola per 30 secondi.',
+          'Unisci patate e piselli, sala e cuoci 5 minuti schiacciando appena. Se è asciutto, aggiungi 2 cucchiai d\'acqua. Fai raffreddare e metti in frigo.',
+          '31 dicembre · pomeriggio, chiusura',
+          'Tieni la fillo sotto un canovaccio umido: all\'aria si secca in pochi minuti.',
+          'Spennella d\'olio un foglio, sovrapponine un secondo e taglia strisce larghe 7 cm.',
+          'Metti un cucchiaio di ripieno in fondo alla striscia e piega a triangolo, avanti e indietro, fino alla fine. Chiudi la punta con un po\' d\'olio.',
+          'Disponili sulla teglia con carta forno, spennellali sopra, copri con la pellicola e metti in frigo.',
+          '31 dicembre · sera',
+          'Forno statico a 200°. Inforna alle 20:05 per 20–25 minuti, finché sono ben dorati. Si servono tiepidi.'
+        ],
+        src: ['Samosa – Natura e cucina (GialloZafferano)', 'https://blog.giallozafferano.it/naturaecucina/samosa/']
+      },
+      salatini: {
+        title: 'Salatini di sfoglia', stop: '20:30 · Karachi · aperitivo', dose: 'circa 40 pezzi', g: ['forno'],
+        intro: 'Con la sfoglia comprata: girelle al cotto, wurstel avvolti e bastoncini ai semi.',
+        ing: [
+          ['2 rotoli', 'pasta sfoglia'], ['100 g', 'prosciutto cotto'], ['1 confezione', 'wurstel'],
+          ['q.b.', 'semi di sesamo e di papavero'], ['2 cucchiai', 'latte, per spennellare']
+        ],
+        steps: [
+          'Forno statico a 200°. Tieni la sfoglia in frigo fino all\'ultimo momento.',
+          'Girelle: copri metà di un rotolo con il cotto, arrotola dal lato lungo, metti 15 minuti in freezer e taglia a fette di 1 cm.',
+          'Wurstel: taglia ogni wurstel in 3 pezzi e avvolgili a spirale in strisce di sfoglia larghe 2 cm.',
+          'Con la sfoglia che resta fai bastoncini o quadretti: spennellali di latte e cospargili di semi.',
+          'Inforna su teglie con carta forno per 15–18 minuti, finché sono dorati.',
+          'Fai raffreddare su una griglia e tienili coperti con carta forno a temperatura ambiente fino a sera.'
+        ]
+      },
+      hummus: {
+        title: 'Hummus con verdure crude', stop: '21:00 · Dubai · antipasti', dose: 'per 11, da assaggio', g: ['bimby', 'frigo'],
+        intro: 'Si fa il 30 e il giorno dopo è più buono. Le verdure si tagliano il 31.',
+        ing: [
+          ['400 g', 'ceci cotti sgocciolati (2 barattoli)'], ['40 g', 'tahina (2 cucchiai abbondanti)'],
+          ['1', 'limone, il succo'], ['½ spicchio', 'aglio'], ['½ cucchiaino', 'cumino'],
+          ['3 cucchiai', 'olio extravergine, più quello per servire'], ['3–5 cucchiai', 'acqua dei ceci'],
+          ['q.b.', 'sale e paprika'],
+          ['3', 'carote'], ['2', 'finocchi'], ['2', 'peperoni, rosso e giallo'], ['3 coste', 'sedano']
+        ],
+        steps: [
+          '30 dicembre · hummus',
+          'Sciacqua i ceci, tenendo da parte un po\' del loro liquido.',
+          'Bimby: aglio 3 sec./vel. 7. Aggiungi ceci, tahina, succo di limone, cumino, olio e sale: 1 min./vel. 6.',
+          'Riporta giù con la spatola e frulla 30 sec./vel. 8, aggiungendo dal foro l\'acqua dei ceci finché diventa cremoso.',
+          'Assaggia, sistema sale e limone, metti in una ciotola con la pellicola a contatto e conserva in frigo (dura 3 giorni).',
+          '31 dicembre · verdure',
+          'Alle 18:15 taglia le verdure a bastoncini di 8–10 cm e mettile in acqua fredda in frigo: restano croccanti.',
+          'Alle 19:15 metti l\'hummus nella ciotola: fai un solco col cucchiaio, un filo d\'olio e un pizzico di paprika.',
+          'Alle 20:50 scola e asciuga le verdure e porta tutto in tavola con focaccia, pane e insalata russa.'
+        ],
+        src: ['Hummus di ceci – Paola67 (GialloZafferano)', 'https://blog.giallozafferano.it/paola67/ricetta-hummus-di-ceci/']
+      },
+      focaccia: {
+        title: 'Focaccia genovese', stop: '21:00 · Dubai · antipasti', dose: '2 teglie 30×40', g: ['bimby', 'forno'],
+        intro: 'Dosi di GialloZafferano. Dall\'impasto all\'uscita dal forno servono circa 3 ore e mezza.',
+        ing: [
+          ['400 g', 'farina 00'], ['250 g', 'farina manitoba'], ['335 g', 'acqua a temperatura ambiente'],
+          ['18 g', 'lievito di birra fresco'], ['10 g', 'malto d\'orzo (o miele)'], ['13 g', 'sale fino'],
+          ['30 g', 'olio extravergine, nell\'impasto'], ['30 g', 'olio per ungere le teglie (15 g ciascuna)'],
+          ['60 g', 'olio per la superficie (30 g ciascuna)'], ['200 g + 10 g', 'acqua e sale per la salamoia']
+        ],
+        steps: [
+          '31 dicembre · mattina',
+          '08:15 · Bimby: acqua, malto e lievito 1 min./37°/vel. 2. Aggiungi le farine e il sale: 3 min./spiga. Unisci l\'olio dal foro e impasta 1 min./spiga.',
+          '08:30 · Dividi in due, fai una piega a tre su ogni pezzo e lascia riposare 30 minuti coperto.',
+          '09:00 · Allarga ogni pezzo nella teglia unta: copri il 70–80% del fondo e lascia riposare 20–30 minuti.',
+          '09:30 · Stendi fino ai bordi e lascia lievitare 1 ora coperto.',
+          '10:30 · Fai i buchi con i polpastrelli, a 1 cm l\'uno dall\'altro. Versa al centro 30 g d\'olio e circa 90 g di salamoia per teglia, poi spargili in modo che riempiano i buchi. Lascia lievitare 40–45 minuti scoperto.',
+          '11:15 · Forno statico a 230° per circa 15–20 minuti, finché è dorata. Falla intiepidire prima di tagliarla.'
+        ],
+        note: 'Se teniamo una sola teglia, dimezza tutte le dosi.',
+        src: ['Focaccia genovese – GialloZafferano', 'https://www.giallozafferano.com/recipes/focaccia-fugassa-alla-genovese-genoa-style-focaccia.html']
+      },
+      pane: {
+        title: 'Pane di semola', stop: 'Pane di bordo · tutta la sera', dose: '1 pagnotta, circa 1 kg', g: ['bimby', 'forno'],
+        intro: 'Biga il 30 pomeriggio, cottura il 31 mattina. Dosi nostre, con la semola rimacinata della spesa.',
+        ing: [
+          ['150 g', 'farina 00 (biga)'], ['75 g', 'acqua (biga)'], ['1 g', 'lievito di birra fresco (biga)'],
+          ['500 g', 'semola di grano duro rimacinata'], ['340 g', 'acqua (impasto)'],
+          ['2,5 g', 'lievito di birra fresco (impasto)'], ['1 cucchiaino', 'malto o miele'], ['12 g', 'sale']
+        ],
+        steps: [
+          '30 dicembre · biga, ore 14:00',
+          'Sciogli 1 g di lievito nei 75 g d\'acqua, aggiungi la farina 00 e mescola appena: deve restare grezza, non liscia.',
+          'Lasciala 1 ora coperta a temperatura ambiente, poi in frigo fino a domattina.',
+          '31 dicembre · impasto',
+          '07:30 · Tira fuori la biga dal frigo.',
+          '08:00 · Bimby: biga a pezzi, acqua, lievito e malto 1 min./vel. 3. Aggiungi la semola: 2 min./spiga. Aggiungi il sale: 2 min./spiga.',
+          'Metti l\'impasto in una ciotola unta, coperto, e lascialo lievitare circa 3 ore (deve raddoppiare).',
+          '11:00 · Rovescialo sul piano spolverato di semola, dagli forma di palla tirando la superficie e mettilo su carta forno. Lievita altri 45 minuti, coperto.',
+          '11:45 · Forno statico a 240° con un pentolino d\'acqua sul fondo. Fai un taglio in superficie e inforna per 15 minuti, poi abbassa a 200° per altri 35 minuti.',
+          'Fallo raffreddare su una griglia per almeno 1 ora prima di tagliarlo.'
+        ]
+      },
+      ravioli: {
+        title: 'Ravioli al ragù', stop: '22:00 · Varsavia · primo', dose: '1 kg di ravioli', g: ['fuoco'],
+        intro: 'Il ragù si fa il 30. La sera si scaldano solo il ragù e l\'acqua. Niente formaggio grattugiato.',
+        ing: [
+          ['1 kg', 'ravioli di carne senza formaggio nel ripieno'], ['300 g', 'macinato misto'],
+          ['500 g', 'passata di pomodoro'], ['½', 'cipolla'], ['1', 'carota'], ['1 costa', 'sedano'],
+          ['3 cucchiai', 'olio extravergine'], ['q.b.', 'sale e pepe'], ['5 L', 'acqua per i ravioli, più sale grosso']
+        ],
+        steps: [
+          '30 dicembre · ragù',
+          'Trita cipolla, carota e sedano e falli appassire nell\'olio per 8 minuti.',
+          'Aggiungi il macinato e rosolalo per 10 minuti, sgranandolo bene.',
+          'Unisci la passata e un bicchiere d\'acqua, sala e cuoci 2 ore a fuoco minimo con il coperchio socchiuso. Fai raffreddare e metti in frigo.',
+          '31 dicembre · sera',
+          '21:30 · Pentola grande con 5 litri d\'acqua sul fuoco. Ragù a scaldare a fuoco dolce, con un goccio d\'acqua se è troppo denso.',
+          '21:50 · Quando l\'acqua bolle, sala e butta i ravioli. Cuocili per il tempo indicato sulla confezione (quelli freschi di solito 3–5 minuti).',
+          'Scolali con la schiumarola e condiscili con il ragù, mescolando piano.'
+        ],
+        note: 'Se alle 21:30 manca ancora qualcuno, aspetta a buttare i ravioli: si possono servire 15 minuti dopo.'
+      },
+      varsavia: {
+        title: 'Shot di vodka e kompot', stop: '22:00 · Varsavia · primo', dose: '11 bicchierini + 2 L di kompot', g: ['frigo', 'fuoco'],
+        intro: 'La vodka va con il cetriolino. Il kompot, una bevanda di frutta polacca, è per chi non beve.',
+        ing: [
+          ['1 bottiglia', 'vodka, in freezer dal 29'], ['1 vasetto piccolo', 'cetriolini sottaceto'],
+          ['2 L', 'acqua (kompot)'], ['500 g', 'frutti di bosco surgelati'], ['2', 'mele'],
+          ['100–120 g', 'zucchero'], ['1 stecca', 'cannella'], ['1 fetta', 'limone']
+        ],
+        steps: [
+          '30 dicembre · kompot, ore 18:00',
+          'In una pentola metti acqua, frutti di bosco, mele a spicchi, zucchero, cannella e limone.',
+          'Porta a bollore e cuoci 10 minuti a fuoco dolce. Spegni e lascia raffreddare con il coperchio.',
+          'Filtra, versa in caraffe o bottiglie e metti in frigo.',
+          '31 dicembre · sera',
+          '21:55 · Vodka dal freezer, 11 bicchierini, cetriolini a rondelle su un piattino. Kompot in caraffa.',
+          '22:00 · Tutti in piedi: "Na zdrowie!", giù lo shot e subito un morso di cetriolino.'
+        ],
+        src: ['Kompot di frutta – Spunti di bontà (GialloZafferano)', 'https://blog.giallozafferano.it/spuntidibonta/kompot-di-frutta-fresca-bevanda-deliziosa-a-base-di-frutta/']
+      },
+      costine: {
+        title: 'Costine glassate al barbecue', stop: '23:00 · Johannesburg · secondo', dose: '1,3 kg di costine', g: ['forno'],
+        intro: 'Prima cottura lenta e coperta nel pomeriggio, glassatura ad alta temperatura la sera.',
+        ing: [
+          ['1,3 kg', 'costine di maiale'], ['2 cucchiai', 'zucchero di canna'], ['1 cucchiaino', 'paprika dolce'],
+          ['1 cucchiaino', 'paprika affumicata'], ['½ cucchiaino', 'aglio in polvere'], ['½ cucchiaino', 'senape in polvere'],
+          ['1 cucchiaino', 'sale'], ['q.b.', 'pepe nero'], ['metà', 'salsa barbecue fatta in casa']
+        ],
+        steps: [
+          '30 dicembre · sera',
+          'Mescola zucchero, spezie, sale e pepe e massaggia le costine su tutti i lati. Copri con la pellicola e metti in frigo per la notte.',
+          '31 dicembre · pomeriggio',
+          '14:30 · Forno statico a 150°. Costine su teglia con carta forno, chiuse bene con l\'alluminio: 2 ore.',
+          '16:30 · Sforna e lasciale chiuse nell\'alluminio fino a sera.',
+          '31 dicembre · sera',
+          '22:15 · Forno a 220°.',
+          '22:30 · Apri l\'alluminio, spennella bene con la salsa barbecue e cuoci scoperte per 20–25 minuti. A metà cottura ripassa la salsa.',
+          'Taglia tra un osso e l\'altro e servi con il resto della salsa a parte.'
+        ],
+        src: ['Costine glassate con salsa BBQ al forno – Anna Torte (GialloZafferano)', 'https://blog.giallozafferano.it/annatorte/ricetta-costine-glassate-con-salsa-bbq-al-forno/']
+      },
+      bbq: {
+        title: 'Salsa barbecue fatta in casa', stop: '23:00 · Johannesburg · secondo', dose: 'circa 400 ml', g: ['fuoco', 'frigo'],
+        intro: 'Si fa il 30 e in frigo si conserva per giorni.',
+        ing: [
+          ['250 g', 'ketchup'], ['90 g', 'sciroppo d\'acero'], ['½', 'cipolla'], ['1 spicchio', 'aglio'],
+          ['1 cucchiaio', 'olio extravergine'], ['2 cucchiai', 'aceto di mele'], ['2 cucchiai', 'salsa Worcestershire'],
+          ['1 cucchiaio', 'senape di Digione'], ['1 cucchiaino', 'paprika affumicata'], ['q.b.', 'pepe e peperoncino']
+        ],
+        steps: [
+          'Trita fini cipolla e aglio e falli appassire nell\'olio per 5 minuti.',
+          'Aggiungi tutto il resto e cuoci 15–20 minuti a fuoco dolce, mescolando, finché la salsa diventa densa.',
+          'Frulla con il frullatore a immersione, versa in un barattolo e, quando è fredda, mettila in frigo.'
+        ],
+        src: ['Salsa barbecue – Allacciate il grembiule (GialloZafferano)', 'https://blog.giallozafferano.it/allacciateilgrembiule/ricetta-salsa-barbecue/']
+      },
+      coleslaw: {
+        title: 'Coleslaw', stop: '23:00 · Johannesburg · secondo', dose: 'dose della ricetta, per 4', g: ['frigo'],
+        intro: 'Si condisce il 31 alle 18:00: in qualche ora il cavolo si ammorbidisce senza annacquarsi.',
+        ing: [
+          ['250 g', 'cavolo cappuccio'], ['250 g', 'cavolo viola'], ['2', 'carote'],
+          ['100 g', 'yogurt bianco'], ['100 g', 'maionese'], ['1 cucchiaio', 'aceto di mele'],
+          ['2 cucchiai', 'succo di limone'], ['1 cucchiaino', 'senape di Digione'], ['1 pizzico', 'zucchero'],
+          ['1 mazzetto', 'erba cipollina'], ['q.b.', 'sale e pepe']
+        ],
+        steps: [
+          'Togli le foglie esterne e il torsolo e taglia i due cavoli a striscioline sottilissime.',
+          'Grattugia le carote a julienne.',
+          'In una ciotola mescola yogurt, maionese, aceto, limone, senape, zucchero, sale e pepe.',
+          'Condisci le verdure, aggiungi l\'erba cipollina tagliata, copri e metti in frigo.',
+          '22:50 · Tirala fuori dal frigo e mescola prima di servire.'
+        ],
+        src: ['Coleslaw – Le ricette di Simo (GialloZafferano)', 'https://blog.giallozafferano.it/lericettedisimo/coleslaw-ricetta/']
+      },
+      cotechino: {
+        title: 'Cotechino fresco', stop: '23:40 · Capolinea · mezzanotte', dose: '1 cotechino da circa 1 kg', g: ['fuoco'],
+        intro: 'Quello fresco è crudo: ci vogliono quasi 3 ore a fuoco basso. Se cuoce troppo forte la pelle si rompe.',
+        ing: [['1', 'cotechino fresco da circa 1 kg'], ['1 foglio', 'carta forno e spago'], ['q.b.', 'acqua fredda']],
+        steps: [
+          '18:00 · Mettilo a bagno in acqua fredda per 2 ore.',
+          '20:30 · Bucherellalo tutto con uno stuzzicadenti, avvolgilo nella carta forno e legalo come un salame.',
+          'Mettilo disteso in una pentola larga, coperto abbondantemente di acqua fredda.',
+          'Porta a bollore a fuoco medio, poi abbassa al minimo: deve solo fremere. Lascialo andare circa 2 ore e mezza – 3 ore con il coperchio socchiuso, togliendo la schiuma.',
+          'Se l\'acqua cala, aggiungi acqua calda, non fredda.',
+          '23:30 · Scolalo e lascialo riposare 5 minuti. Togli carta e pelle e taglialo a fette di 1 cm.'
+        ],
+        note: 'Se è pronto prima, lascialo nell\'acqua calda a fuoco spento: resta caldo e morbido.',
+        src: ['Come cuocere il cotechino fresco – Dadcook (GialloZafferano)', 'https://blog.giallozafferano.it/dadcook/ricetta-come-cuocere-il-cotechino-fresco/']
+      },
+      lenticchie: {
+        title: 'Lenticchie al sugo', stop: '23:40 · Capolinea · mezzanotte', dose: '300 g di lenticchie secche', g: ['bimby', 'frigo'],
+        intro: 'Si fanno il 30 e il 31 si scaldano soltanto.',
+        ing: [
+          ['300 g', 'lenticchie secche'], ['½', 'cipolla'], ['1', 'carota'], ['1 costa', 'sedano'],
+          ['30 g', 'olio extravergine'], ['400 g', 'passata di pomodoro'], ['700 g', 'acqua'],
+          ['1 rametto', 'rosmarino'], ['3 foglie', 'salvia'], ['1 cucchiaino', 'sale']
+        ],
+        steps: [
+          '30 dicembre',
+          'Sciacqua le lenticchie in un colino.',
+          'Bimby: cipolla, carota e sedano 5 sec./vel. 5. Aggiungi l\'olio: 3 min./100°/vel. 1.',
+          'Aggiungi lenticchie, passata, acqua, sale, rosmarino e salvia: 40 min./100°/antiorario/vel. soft, con il cestello sul coperchio al posto del misurino.',
+          'Controlla: se sono ancora troppo brodose, altri 10 min./Varoma/antiorario/vel. soft. Togli rosmarino e salvia, fai raffreddare e metti in frigo.',
+          '31 dicembre · sera',
+          '23:15 · Scaldale in pentola a fuoco dolce, con un goccio d\'acqua se si sono asciugate.'
+        ],
+        src: ['Come cucinare le lenticchie con Bimby – Vorwerk', 'https://www.vorwerk.com/it/it/c/home/idee-e-ricette/magazine/bimby/cucina/come-cucinare-le-lenticchie-con-bimby']
+      },
+      pure: {
+        title: 'Purè', stop: '23:40 · Capolinea · mezzanotte', dose: '1 kg di patate', g: ['bimby'],
+        intro: 'Si fa all\'ultimo momento con la farfalla, così è cremoso. Senza parmigiano.',
+        ing: [
+          ['1 kg', 'patate farinose'], ['350 g', 'latte intero'], ['1 cucchiaino', 'sale'],
+          ['40 g', 'burro'], ['1 pizzico', 'noce moscata']
+        ],
+        steps: [
+          'Pela le patate e tagliale a fette di 1 cm (anche nel pomeriggio, tenendole in acqua fredda).',
+          '23:00 · Bimby con la farfalla: patate, latte e sale 30 min./98°/vel. 1.',
+          'Controlla con una forchetta: se non sono morbide, altri 3–5 minuti.',
+          'Aggiungi burro e noce moscata: 30 sec./vel. 3. Servi subito o lascialo nel boccale chiuso.'
+        ],
+        src: ['Purè di patate Bimby – Vorwerk', 'https://www.vorwerk.com/it/it/c/home/idee-e-ricette/magazine/bimby/cucina/pure-di-patate-bimby-la-ricetta-completa-bimby']
+      },
+      pasteis: {
+        title: 'Pastéis de nata', stop: '01:00 · Lisbona · dolce', dose: '24 pezzi (2 teglie da muffin)', g: ['bimby', 'forno', 'frigo'],
+        intro: 'Si fanno in tre momenti: la sfoglia il 30, la crema il 31 mattina, la cottura il 31 pomeriggio.',
+        parts: [
+          ['Sfoglia', [['230 g', 'farina 00, più quella per il piano'], ['1 pizzico', 'sale'], ['190 g', 'acqua'], ['200 g', 'margarina morbida, più quella per gli stampini']]],
+          ['Crema (Bimby)', [['500 g', 'latte intero'], ['500 g', 'panna fresca'], ['10', 'tuorli'], ['300 g', 'zucchero'], ['100 g', 'farina 00'], ['2 strisce', 'scorza di limone'], ['1 stecca', 'cannella']]]
+        ],
+        steps: [
+          '30 dicembre · sfoglia, ore 10:00',
+          'Bimby: farina, sale e acqua 1 min./spiga. L\'impasto viene morbido e un po\' appiccicoso: è giusto così.',
+          'Su un piano molto infarinato schiaccialo in un quadrato, infarinalo, copri con la pellicola e lascialo riposare 15 minuti.',
+          'Stendilo in un quadrato di circa 45 cm, sottile. Spazzola via la farina e spalma un terzo della margarina sui due terzi di sinistra, lasciando 2 cm di bordo.',
+          'Piega il terzo destro (senza margarina) sul centro e poi il sinistro sopra. Schiaccia le bolle d\'aria e chiudi i bordi.',
+          'Ruota di 90°, stendi di nuovo a 45 cm, spalma un altro terzo di margarina e piega allo stesso modo.',
+          'Ruota ancora e stendi un rettangolo di circa 45×53 cm. Spalma la margarina rimasta su tutta la superficie.',
+          'Arrotolalo stretto partendo dal lato verso di te, spazzolando via la farina. Taglia il cilindro a metà, avvolgilo nella pellicola e lascialo in frigo fino al 31.',
+          '31 dicembre · crema, ore 09:00',
+          'Scalda latte, scorza e cannella fino a quasi bollore, spegni e lascia in infusione 20 minuti. Togli scorza e cannella.',
+          'Bimby: zucchero 10 sec./vel. 10. Aggiungi farina, panna, il latte aromatizzato e i tuorli: 12 min./90°/vel. 4. Se non vela il cucchiaio, altri 2 minuti.',
+          'Versa in una ciotola, copri con la pellicola a contatto e, quando è fredda, metti in frigo.',
+          '31 dicembre · cottura, dalle 13:00',
+          'Forno statico al massimo (250° o più), griglia nella parte alta. Ungi i 24 stampini con la margarina.',
+          'Rotola ogni cilindro fino a uno spessore di circa 3 cm e taglialo in 12 dischi (24 in tutto).',
+          'Metti ogni disco nello stampino con il lato tagliato verso il basso e aspetta 5 minuti che si ammorbidisca.',
+          'Con i pollici bagnati schiaccia il centro e spingi la pasta su per le pareti, fino a poco sopra il bordo. Le pareti devono essere più sottili del fondo.',
+          'Mescola la crema e riempi ogni stampino per tre quarti.',
+          'Inforna una teglia alla volta per 12–15 minuti, finché i bordi sono sfogliati e la crema ha le macchie scure.',
+          'Lasciali 10 minuti nello stampo, poi su una griglia. Tienili coperti a temperatura ambiente fino a sera.',
+          'Notte · ore 00:45',
+          'Forno a 180° per 5 minuti per intiepidirli. Se c\'è, una spolverata di cannella.'
+        ],
+        note: 'Avanzano 10 albumi: mettili in un barattolo in frigo (o in freezer) per un\'altra volta.',
+        src: ['Sfoglia: Pastéis de nata – Leite\'s Culinaria · Crema: Pastéis de Nata – Cookidoo', 'https://leitesculinaria.com/print/pasteis-de-nata-portuguese-custard-tarts', 'https://cookidoo.ch/recipes/recipe/it/r384562']
+      }
+    };
+    var RECIPE_ORDER = ['samosa', 'salatini', 'hummus', 'focaccia', 'pane', 'ravioli', 'varsavia', 'costine', 'bbq', 'coleslaw', 'cotechino', 'lenticchie', 'pure', 'pasteis'];
+
+    /* ====================== PIANO ======================
+       t: orario (anche vuoto) · w: cosa · d: dettaglio · g: tag · s: fermata del treno · r: ricetta */
     var PLAN = [
-      { id: 'd29', date: '2026-12-29', short: '29 dic', title: 'Martedì 29', note: 'Spesa grande e partenza della sfoglia.', tasks: [
-        { t: '', w: 'Spesa grande', d: 'Dispensa, bevande, surgelati e materiali. Nella lista della spesa, colonna "Quando".', g: ['casa'] },
-        { t: '', w: 'Bevande al fresco', d: 'Birre, bibite e spumante in garage o in balcone. Vodka in freezer.', g: ['frigo'] },
-        { t: '', w: 'Passaporti', d: 'Ritirati dalla copisteria, piegati e divisi per nome.', g: ['casa'] },
-        { t: '', w: 'Taverna', d: 'Fare spazio a terra per chi resta a dormire.', g: ['casa'] },
-        { t: '21:00', w: 'Pasta sfoglia dei pastéis: il pastello', d: 'Impasta il pastello, avvolgilo nella pellicola e lascialo in frigo tutta la notte.', g: ['frigo'] }
+      { id: 'd29', date: '2026-12-29', short: '29 dic', kicker: 'Martedì', title: '29 dicembre', note: 'Spesa grande e bevande al fresco.', tasks: [
+        { t: '', w: 'Spesa grande', d: 'Dispensa, bevande, surgelati e materiali. Vedi la colonna "Quando" della lista della spesa.', g: [] },
+        { t: '', w: 'Bevande al fresco', d: 'Birre, bibite e spumante in garage o in balcone. Vodka in freezer.', g: ['frigo'], r: 'varsavia' },
+        { t: '', w: 'Passaporti', d: 'Ritirati dalla copisteria, piegati e divisi per nome.', g: [] },
+        { t: '', w: 'Taverna', d: 'Fare spazio a terra per chi resta a dormire.', g: [] }
       ]},
-      { id: 'd30', date: '2026-12-30', short: '30 dic', title: 'Mercoledì 30', note: 'Tutto quello che può aspettare un giorno in frigo.', tasks: [
-        { t: '09:00', w: 'Spesa del fresco', d: 'Cotechino fresco, costine, ravioli, verdure, uova, yogurt, panna, lievito fresco.', g: ['casa'] },
-        { t: '10:00', w: 'Sfoglia dei pastéis: pieghe', d: 'Stendi, chiudi dentro la margarina, fai 3 pieghe con 30 minuti di frigo tra una e l\'altra. Poi arrotola a cilindro, pellicola, frigo.', g: ['frigo'] },
-        { t: '14:00', w: 'Biga del pane di semola', d: 'La biga riposa fino a domattina.', g: ['bimby'] },
-        { t: '15:00', w: 'Hummus', d: 'In una ciotola coperta, in frigo.', g: ['bimby', 'frigo'] },
-        { t: '15:30', w: 'Salsa barbecue fatta in casa', d: 'Fredda in un barattolo, in frigo.', g: ['fuoco', 'frigo'] },
-        { t: '16:30', w: 'Lenticchie al sugo', d: 'Il giorno dopo sono più buone. In frigo.', g: ['bimby', 'frigo'] },
-        { t: '17:30', w: 'Ripieno dei samosa', d: 'Patate e piselli, freddo in frigo.', g: ['fuoco', 'frigo'] },
-        { t: '', w: 'Ragù per i ravioli', d: 'Pronto in frigo.', g: ['frigo'] },
-        { t: '', w: 'Tavola per 11', d: 'Sedie, tovaglia; conta piatti, bicchieri, posate e calici da spumante.', g: ['casa'] },
-        { t: '', w: 'Zona fuochi', d: 'Spazio libero all\'aperto, secchio d\'acqua, accendino lungo.', g: ['casa'] }
+      { id: 'd30', date: '2026-12-30', short: '30 dic', kicker: 'Mercoledì', title: '30 dicembre', note: 'Tutto quello che può aspettare un giorno in frigo.', tasks: [
+        { t: '09:00', w: 'Spesa del fresco', d: 'Cotechino, costine, macinato, ravioli, verdure, panna, lievito, fillo.', g: [] },
+        { t: '10:00', w: 'Sfoglia dei pastéis', d: 'Impasto, tre giri di margarina e cilindro in frigo. Circa 1 ora.', g: ['bimby', 'frigo'], r: 'pasteis' },
+        { t: '14:00', w: 'Biga del pane di semola', d: '1 ora fuori, poi in frigo fino a domattina.', g: ['frigo'], r: 'pane' },
+        { t: '14:30', w: 'Ragù sul fuoco', d: '2 ore a fuoco minimo, poi in frigo.', g: ['fuoco', 'frigo'], r: 'ravioli' },
+        { t: '15:00', w: 'Hummus', d: 'Nella ciotola, in frigo.', g: ['bimby', 'frigo'], r: 'hummus' },
+        { t: '15:30', w: 'Salsa barbecue', d: 'In un barattolo, in frigo.', g: ['fuoco', 'frigo'], r: 'bbq' },
+        { t: '16:30', w: 'Lenticchie al sugo', d: 'Il giorno dopo sono più buone. In frigo.', g: ['bimby', 'frigo'], r: 'lenticchie' },
+        { t: '17:30', w: 'Ripieno dei samosa', d: 'Patate e piselli speziati, freddi in frigo.', g: ['fuoco', 'frigo'], r: 'samosa' },
+        { t: '18:00', w: 'Kompot', d: 'Bollito 10 minuti, filtrato, in frigo.', g: ['fuoco', 'frigo'], r: 'varsavia' },
+        { t: '18:30', w: 'Costine: spezie', d: 'Massaggiate con le spezie, coperte, in frigo per la notte.', g: ['frigo'], r: 'costine' },
+        { t: '', w: 'Tavola per 11', d: 'Sedie, tovaglia; conta piatti, bicchieri, posate e calici da spumante.', g: [] },
+        { t: '', w: 'Zona fuochi', d: 'Spazio libero all\'aperto, secchio d\'acqua, accendino lungo.', g: [] }
       ]},
-      { id: 'd31', date: '2026-12-31', short: '31 giorno', title: 'Giovedì 31 · giorno', note: 'Il forno lavora a turni: pane, pastéis, costine, salatini.', tasks: [
-        { t: '08:00', w: 'Impasto del pane di semola', d: 'Biga + semola.', g: ['bimby'] },
-        { t: '08:15', w: 'Impasto della focaccia genovese', d: '', g: ['bimby'] },
-        { t: '09:00', w: 'Crema dei pastéis', d: 'Dose doppia. Pellicola a contatto, poi in frigo.', g: ['bimby', 'frigo'] },
-        { t: '11:00', w: 'Forma la pagnotta', d: '', g: [] },
-        { t: '11:15', w: 'Focaccia in forno', d: 'Fino alle 11:40 circa.', g: ['forno'] },
-        { t: '11:45', w: 'Pane in forno', d: 'Fino alle 12:35, poi a raffreddare su una griglia.', g: ['forno'] },
-        { t: '13:00', w: 'Pastéis: fodera e riempi', d: 'Taglia il cilindro di sfoglia a dischi, fodera gli stampini e riempi con la crema.', g: [] },
-        { t: '13:15', w: 'Pastéis in forno', d: 'Forno al massimo, 12–15 minuti per teglia. Poi a raffreddare.', g: ['forno'] },
-        { t: '14:30', w: 'Costine: prima cottura', d: 'Condite e chiuse nell\'alluminio, forno a 150° per 2 ore. Poi riposano coperte.', g: ['forno'] },
-        { t: '16:45', w: 'Salatini di sfoglia', d: 'Girelle, wurstel, sesamo e papavero. Forno a 200° per circa 15 minuti. Si servono a temperatura ambiente.', g: ['forno'] },
-        { t: '17:30', w: 'Samosa: chiudi i triangoli', d: 'Pasta fillo e ripieno, sulla teglia, coperti in frigo fino a stasera.', g: ['frigo'] },
-        { t: '18:00', w: 'Coleslaw', d: 'Dose della ricetta (per 4). In frigo.', g: ['frigo'] },
-        { t: '18:15', w: 'Verdure crude', d: 'Carote, finocchi e peperoni a bastoncini, in acqua fredda in frigo.', g: ['frigo'] },
-        { t: '18:30', w: 'Apparecchia', d: 'Un passaporto per posto: è il segnaposto. Spumante in frigo. Lavastoviglie vuota.', g: ['casa'] },
-        { t: '19:15', w: 'Antipasti nelle ciotole', d: 'Hummus e insalata russa coperti in frigo; focaccia e pane tagliati.', g: ['frigo'] },
-        { t: '19:45', w: 'Forno a 200° per i samosa', d: 'E una doccia veloce, se avanza tempo.', g: ['forno'] }
+      { id: 'd31', date: '2026-12-31', short: '31 giorno', kicker: 'Giovedì', title: '31 · giorno', note: 'Il forno lavora a turni: pane, pastéis, costine, salatini.', tasks: [
+        { t: '07:30', w: 'Biga fuori dal frigo', d: '', g: ['frigo'], r: 'pane' },
+        { t: '08:00', w: 'Impasto del pane di semola', d: 'Poi lievita 3 ore.', g: ['bimby'], r: 'pane' },
+        { t: '08:15', w: 'Impasto della focaccia', d: 'Pieghe e stesura fino alle 10:30.', g: ['bimby'], r: 'focaccia' },
+        { t: '09:00', w: 'Crema dei pastéis', d: 'Dose doppia. Pellicola a contatto, poi in frigo.', g: ['bimby', 'frigo'], r: 'pasteis' },
+        { t: '11:00', w: 'Forma la pagnotta', d: 'Lievita altri 45 minuti.', g: [], r: 'pane' },
+        { t: '11:15', w: 'Focaccia in forno', d: '230°, circa 15–20 minuti.', g: ['forno'], r: 'focaccia' },
+        { t: '11:45', w: 'Pane in forno', d: 'Fino alle 12:35, poi a raffreddare su una griglia.', g: ['forno'], r: 'pane' },
+        { t: '13:00', w: 'Pastéis: fodera e riempi', d: '24 stampini.', g: [], r: 'pasteis' },
+        { t: '13:15', w: 'Pastéis in forno', d: 'Forno al massimo, 12–15 minuti per teglia.', g: ['forno'], r: 'pasteis' },
+        { t: '14:30', w: 'Costine: prima cottura', d: 'Chiuse nell\'alluminio, 150° per 2 ore.', g: ['forno'], r: 'costine' },
+        { t: '16:45', w: 'Salatini di sfoglia', d: '200°, circa 15–18 minuti.', g: ['forno'], r: 'salatini' },
+        { t: '17:30', w: 'Samosa: chiudi i triangoli', d: 'Sulla teglia, coperti, in frigo fino a stasera.', g: ['frigo'], r: 'samosa' },
+        { t: '18:00', w: 'Cotechino a bagno', d: 'In acqua fredda per 2 ore.', g: [], r: 'cotechino' },
+        { t: '18:00', w: 'Coleslaw', d: 'Condita, in frigo.', g: ['frigo'], r: 'coleslaw' },
+        { t: '18:15', w: 'Verdure crude', d: 'Carote, finocchi, peperoni e sedano a bastoncini, in acqua fredda in frigo.', g: ['frigo'], r: 'hummus' },
+        { t: '18:30', w: 'Apparecchia', d: 'Un passaporto per posto: è il segnaposto. Spumante in frigo. Lavastoviglie vuota.', g: [] },
+        { t: '19:15', w: 'Antipasti nelle ciotole', d: 'Hummus e insalata russa coperti in frigo; focaccia e pane tagliati.', g: ['frigo'], r: 'hummus' },
+        { t: '19:45', w: 'Forno a 200° per i samosa', d: 'E una doccia veloce, se avanza tempo.', g: ['forno'], r: 'samosa' }
       ]},
-      { id: 'sera', date: '2026-12-31', short: '31 sera', title: 'Giovedì 31 · sera', note: 'La regia della cena, fino al dolce.', tasks: [
-        { t: '20:00', w: 'Arrivano gli ospiti', d: 'Accoglienza, giacche, bottiglie dal mondo in fila.', g: ['casa'] },
-        { t: '20:05', w: 'Samosa in forno', d: '200° per 20–25 minuti.', g: ['forno'] },
+      { id: 'sera', date: '2026-12-31', short: '31 sera', kicker: 'Giovedì', title: '31 · sera', note: 'La regia della cena, dall\'arrivo al dolce.', tasks: [
+        { t: '20:00', w: 'Arrivano gli ospiti', d: 'Accoglienza, giacche, bottiglie dal mondo in fila.', g: [] },
+        { t: '20:05', w: 'Samosa in forno', d: '200° per 20–25 minuti.', g: ['forno'], r: 'samosa' },
         { t: '20:30', w: 'Karachi · aperitivo', d: 'Samosa e salatini, in piedi.', g: [], s: true },
-        { t: '20:30', w: 'Cotechino sul fuoco', d: 'Bucherellato, in pentola con acqua fredda, a fuoco dolce per circa 3 ore.', g: ['fuoco'] },
-        { t: '20:50', w: 'Antipasti in tavola', d: 'Hummus, verdure crude, insalata russa, focaccia e pane.', g: [] },
+        { t: '20:30', w: 'Cotechino sul fuoco', d: 'In acqua fredda, poi a fuoco minimo per quasi 3 ore.', g: ['fuoco'], r: 'cotechino' },
+        { t: '20:50', w: 'Antipasti in tavola', d: 'Hummus, verdure crude, insalata russa, focaccia e pane.', g: [], r: 'hummus' },
         { t: '21:00', w: 'Dubai · antipasti', d: 'Tutti a tavola: ognuno cerca il suo passaporto.', g: [], s: true },
-        { t: '21:30', w: 'Punto di controllo', d: 'Arrivati tutti? Acqua dei ravioli sul fuoco, ragù a scaldare. Se manca qualcuno, i ravioli slittano di 15 minuti.', g: ['fuoco'] },
-        { t: '21:50', w: 'Ravioli in acqua', d: 'Pochi minuti, poi conditi con il ragù.', g: ['fuoco'] },
-        { t: '21:55', w: 'Vodka dal freezer', d: 'Bicchierini e cetriolini.', g: ['frigo'] },
+        { t: '21:30', w: 'Punto di controllo', d: 'Arrivati tutti? Acqua dei ravioli sul fuoco e ragù a scaldare. Se manca qualcuno, i ravioli slittano di 15 minuti.', g: ['fuoco'], r: 'ravioli' },
+        { t: '21:50', w: 'Ravioli in acqua', d: 'Pochi minuti, poi conditi con il ragù.', g: ['fuoco'], r: 'ravioli' },
+        { t: '21:55', w: 'Vodka dal freezer e kompot', d: 'Bicchierini, cetriolini, caraffa di kompot.', g: ['frigo'], r: 'varsavia' },
         { t: '22:00', w: 'Varsavia · primo', d: 'Shot di vodka e ravioli al ragù.', g: [], s: true },
-        { t: '22:15', w: 'Forno a 220°', d: '', g: ['forno'] },
-        { t: '22:30', w: 'Costine: glassatura', d: 'Spennella con la salsa barbecue e metti in forno per 20–25 minuti. A metà cottura, ripassa la salsa.', g: ['forno'] },
-        { t: '22:40', w: 'Lavastoviglie n° 1', d: 'Piatti di antipasti e primo.', g: ['casa'] },
-        { t: '22:50', w: 'Coleslaw fuori dal frigo', d: '', g: ['frigo'] },
+        { t: '22:15', w: 'Forno a 220°', d: '', g: ['forno'], r: 'costine' },
+        { t: '22:30', w: 'Costine: glassatura', d: 'Spennellate con la salsa barbecue, 20–25 minuti scoperte.', g: ['forno'], r: 'costine' },
+        { t: '22:40', w: 'Lavastoviglie n° 1', d: 'Piatti di antipasti e primo.', g: [] },
+        { t: '22:50', w: 'Coleslaw fuori dal frigo', d: '', g: ['frigo'], r: 'coleslaw' },
         { t: '23:00', w: 'Johannesburg · secondo', d: 'Costine glassate e coleslaw.', g: [], s: true },
-        { t: '23:00', w: 'Purè', d: 'Pronto in circa 30 minuti.', g: ['bimby'] },
-        { t: '23:15', w: 'Lenticchie a scaldare', d: 'Prepara anche spumante e calici.', g: ['fuoco'] },
-        { t: '23:30', w: 'Cotechino: scola e affetta', d: 'Fallo riposare 5 minuti, poi taglia a fette spesse.', g: [] },
+        { t: '23:00', w: 'Purè', d: 'Pronto in circa 30 minuti.', g: ['bimby'], r: 'pure' },
+        { t: '23:15', w: 'Lenticchie a scaldare', d: 'Prepara anche spumante e calici.', g: ['fuoco'], r: 'lenticchie' },
+        { t: '23:30', w: 'Cotechino: scola e affetta', d: 'Riposa 5 minuti, poi fette di 1 cm.', g: [], r: 'cotechino' },
         { t: '23:40', w: 'Capolinea · mezzanotte', d: 'Cotechino, purè e lenticchie. Spumante a tutti.', g: [], s: true },
         { t: '23:58', w: 'Countdown', d: 'Calici pieni, tutti in piedi.', g: [] },
         { t: '00:00', w: 'Buon 2027', d: '', g: [], s: true },
-        { t: '00:10', w: 'Fuochi', d: 'Solo fontane a terra e stelline, con il secchio d\'acqua vicino. Lontano dal bosco.', g: ['casa'] },
-        { t: '00:45', w: 'Pastéis a intiepidire', d: 'Forno a 180° per 5 minuti. Pandoro aperto.', g: ['forno'] },
+        { t: '00:10', w: 'Fuochi', d: 'Solo fontane a terra e stelline, con il secchio d\'acqua vicino. Lontano dal bosco.', g: [] },
+        { t: '00:45', w: 'Pastéis a intiepidire', d: 'Forno a 180° per 5 minuti. Pandoro aperto.', g: ['forno'], r: 'pasteis' },
         { t: '01:00', w: 'Lisbona · dolce', d: 'Pastéis de nata e pandoro.', g: [], s: true },
-        { t: '01:30', w: 'Lavastoviglie n° 2', d: 'Tutto il resto.', g: ['casa'] }
+        { t: '01:30', w: 'Lavastoviglie n° 2', d: 'Tutto il resto.', g: [] }
       ]}
     ];
 
-    var KEY = 'mx-regia-v1';
+    /* ====================== STATO ====================== */
+    var KEY = 'mx-regia-v2';
     var done = {};
     try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { done = {}; }
     function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
 
-    var TAGNAME = { forno: 'Forno', bimby: 'Bimby', fuoco: 'Fornello', frigo: 'Frigo', casa: 'Casa' };
-    var plan = document.getElementById('plan');
-    var nav = document.getElementById('daynav');
-    var items = [];
+    var TAGNAME = { forno: 'Forno', bimby: 'Bimby', fuoco: 'Fornello', frigo: 'Frigo' };
+    var app = document.getElementById('app');
+    var bar = document.getElementById('bar');
 
-    function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+    function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function dayById(id) { for (var i = 0; i < PLAN.length; i++) if (PLAN[i].id === id) return PLAN[i]; return null; }
+    function tags(list) { return (list || []).map(function (g) { return '<span class="tag ' + g + '">' + TAGNAME[g] + '</span>'; }).join(''); }
 
-    // Le ore dopo mezzanotte della sera del 31 appartengono al 1° gennaio
+    // Le ore dopo mezzanotte della sera del 31 sono del 1° gennaio
     function stamp(day, t) {
       if (!t) return null;
-      var date = day.date;
-      if (day.id === 'sera' && t < '12:00') date = '2027-01-01';
+      var date = day.id === 'sera' && t < '12:00' ? '2027-01-01' : day.date;
       return new Date(date + 'T' + t + ':00+01:00').getTime();
     }
+    var ITEMS = [];
+    PLAN.forEach(function (day) { day.tasks.forEach(function (task, i) { ITEMS.push({ key: day.id + '-' + i, day: day, task: task, at: stamp(day, task.t) }); }); });
 
-    PLAN.forEach(function (day) {
-      var sec = document.createElement('section');
-      sec.className = 'day';
-      sec.id = day.id;
-      var html = '<div class="day-head"><h2>' + esc(day.title) + '</h2><span class="count" data-count="' + day.id + '"></span></div>';
-      if (day.note) html += '<p class="day-note">' + esc(day.note) + '</p>';
-      html += '<ol class="tasks">';
-      day.tasks.forEach(function (task, i) {
-        var key = day.id + '-' + i;
-        var tags = (task.g || []).map(function (g) { return '<span class="tag ' + g + '">' + TAGNAME[g] + '</span>'; }).join('');
-        html += '<li class="task' + (task.s ? ' stop' : '') + '" data-key="' + key + '">' +
-          '<label>' +
-          (task.t ? '<span class="time">' + task.t + '</span>' : '<span class="time none">quando vuoi</span>') +
-          '<span class="what"><strong>' + esc(task.w) + '</strong>' +
-          (task.d ? '<span class="detail">' + esc(task.d) + '</span>' : '') +
-          (tags ? '<span class="tags">' + tags + '</span>' : '') +
-          '</span>' +
-          '<input type="checkbox" aria-label="Fatto: ' + esc(task.w) + '"' + (done[key] ? ' checked' : '') + ' />' +
-          '</label></li>';
-        items.push({ key: key, day: day.id, at: stamp(day, task.t) });
-      });
-      html += '</ol>';
-      sec.innerHTML = html;
-      plan.appendChild(sec);
-
-      var a = document.createElement('a');
-      a.href = '#' + day.id;
-      a.innerHTML = esc(day.short) + '<span class="n" data-navcount="' + day.id + '"></span>';
-      nav.appendChild(a);
-    });
-
-    function refreshCounts() {
-      PLAN.forEach(function (day) {
-        var tot = day.tasks.length, n = 0;
-        day.tasks.forEach(function (t, i) { if (done[day.id + '-' + i]) n++; });
-        var c = document.querySelector('[data-count="' + day.id + '"]');
-        if (c) c.textContent = n + '/' + tot + ' fatti';
-        var nc = document.querySelector('[data-navcount="' + day.id + '"]');
-        if (nc) nc.textContent = n + '/' + tot;
-      });
-    }
-
-    plan.addEventListener('change', function (e) {
-      if (e.target.type !== 'checkbox') return;
-      var li = e.target.closest('li.task');
-      var key = li.getAttribute('data-key');
-      if (e.target.checked) done[key] = 1; else delete done[key];
-      li.classList.toggle('done', e.target.checked);
-      save(); refreshCounts(); markNow();
-    });
-
-    document.querySelectorAll('li.task').forEach(function (li) {
-      if (done[li.getAttribute('data-key')]) li.classList.add('done');
-    });
-
-    // Prova: regia.html?sim=2026-12-31T21:30
+    // Prova: regia.html?sim=2026-12-31T21:30 (oppure ?sim=21:30)
     function now() {
       var m = /[?&]sim=([^&]+)/.exec(location.search);
       if (m) {
@@ -284,35 +548,160 @@
       }
       return Date.now();
     }
-
-    var goNow = document.getElementById('go-now');
-    function markNow() {
-      document.querySelectorAll('li.task.now').forEach(function (li) { li.classList.remove('now'); });
+    function currentItem() {
       var t = now();
-      var start = new Date('2026-12-31T00:00:00+01:00').getTime();
-      var end = new Date('2027-01-01T03:00:00+01:00').getTime();
-      if (t < start || t > end) { goNow.hidden = true; return; }
-      // la riga "adesso" = l'ultimo compito con orario già scattato
+      if (t < new Date('2026-12-29T00:00:00+01:00').getTime() || t > new Date('2027-01-01T03:00:00+01:00').getTime()) return null;
       var cur = null;
-      items.forEach(function (it) { if (it.at !== null && it.at <= t) cur = it; });
-      if (!cur) { goNow.hidden = true; return; }
-      var li = document.querySelector('li.task[data-key="' + cur.key + '"]');
-      li.classList.add('now');
-      goNow.hidden = false;
-      goNow.setAttribute('href', '#');
-      goNow.onclick = function (e) { e.preventDefault(); li.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+      ITEMS.forEach(function (it) { if (it.at !== null && it.at <= t) cur = it; });
+      return cur;
     }
+    function dayCount(day) {
+      var n = 0; day.tasks.forEach(function (t, i) { if (done[day.id + '-' + i]) n++; });
+      return [n, day.tasks.length];
+    }
+
+    /* ====================== VISTE ====================== */
+    function renderBar(active) {
+      var cur = currentItem();
+      var html = '<a class="chip home' + (active === 'home' ? ' on' : '') + '" href="#">⌂ Regia</a>';
+      if (cur) html += '<a class="chip now" href="#g/' + cur.day.id + '/' + cur.key + '">Adesso ↓</a>';
+      PLAN.forEach(function (d) { html += '<a class="chip' + (active === d.id ? ' on' : '') + '" href="#g/' + d.id + '">' + esc(d.short) + '</a>'; });
+      html += '<a class="chip' + (active === 'ricette' ? ' on' : '') + '" href="#ricette">Ricette</a>';
+      bar.innerHTML = html;
+    }
+
+    function recipeList() {
+      return '<ul class="rlist">' + RECIPE_ORDER.map(function (id) {
+        var r = RECIPES[id];
+        return '<li><a href="#r/' + id + '"><span><span class="rt">' + esc(r.title) + '</span><span class="rs">' + esc(r.stop) + '</span></span><span class="arrow">→</span></a></li>';
+      }).join('') + '</ul>';
+    }
+
+    function viewHome() {
+      renderBar('home');
+      var cur = currentItem();
+      var html = '<header class="top"><div class="kicker">Mezzanotte Express · Solo per la squadra</div>' +
+        '<h1>Regia di <span>bordo</span></h1>' +
+        '<p class="intro">Scegli il giorno e spunta quello che è fatto. Tocca un compito per aprire la ricetta, con le nostre dosi. Le spunte restano salvate su questo telefono, non su quello degli altri.</p></header>';
+      if (cur) {
+        html += '<a class="now-card" href="#g/' + cur.day.id + '/' + cur.key + '"><div class="k">ADESSO · ' + esc(cur.day.short.toUpperCase()) + ' · ' + esc(cur.task.t) + '</div>' +
+          '<div class="t">' + esc(cur.task.w) + '</div>' + (cur.task.d ? '<div class="d">' + esc(cur.task.d) + '</div>' : '') + '</a>';
+      }
+      html += '<div class="days">' + PLAN.map(function (d) {
+        var c = dayCount(d);
+        return '<a class="day-card" href="#g/' + d.id + '"><div><div class="d1">' + esc(d.kicker) + '</div><div class="d2">' + esc(d.title) + '</div><div class="d3">' + esc(d.note) + '</div></div>' +
+          '<div><div class="progress"><i style="width:' + Math.round(100 * c[0] / c[1]) + '%"></i></div><div class="progress-label">' + c[0] + '/' + c[1] + ' fatti</div></div></a>';
+      }).join('') + '</div>';
+      html += '<h2 class="sec">Ricette</h2>' + recipeList();
+      app.innerHTML = html;
+    }
+
+    function viewDay(id, focusKey) {
+      var day = dayById(id);
+      if (!day) return viewHome();
+      renderBar(id);
+      var cur = currentItem();
+      var c = dayCount(day);
+      var html = '<header class="day-head"><div class="kicker">' + esc(day.kicker) + '</div><h1>' + esc(day.title) + '</h1>' +
+        '<p class="day-note">' + esc(day.note) + '</p><div class="count" id="count">' + c[0] + '/' + c[1] + ' fatti</div></header><ol class="tasks">';
+      day.tasks.forEach(function (task, i) {
+        var key = day.id + '-' + i;
+        var r = task.r && RECIPES[task.r];
+        var cls = 'task' + (task.s ? ' stop' : '') + (done[key] ? ' done' : '') + (cur && cur.key === key ? ' now' : '');
+        var inner = '<strong>' + esc(task.w) + '</strong>' + (task.d ? '<span class="detail">' + esc(task.d) + '</span>' : '') +
+          (task.g && task.g.length ? '<span class="tags">' + tags(task.g) + '</span>' : '') +
+          (r ? '<span class="rpill">Ricetta · ' + esc(r.title) + ' →</span>' : '');
+        html += '<li class="' + cls + '" id="t-' + key + '" data-key="' + key + '">' +
+          (task.t ? '<span class="time">' + task.t + '</span>' : '<span class="time none">quando vuoi</span>') +
+          (r ? '<a class="what" href="#r/' + task.r + '">' + inner + '</a>' : '<div class="what">' + inner + '</div>') +
+          '<label class="tick"><input type="checkbox" aria-label="Fatto: ' + esc(task.w) + '"' + (done[key] ? ' checked' : '') + ' /></label></li>';
+      });
+      html += '</ol>';
+      var idx = PLAN.indexOf(day);
+      if (idx < PLAN.length - 1) html += '<a class="next-day" href="#g/' + PLAN[idx + 1].id + '">Giorno dopo: ' + esc(PLAN[idx + 1].title) + ' →</a>';
+      app.innerHTML = html;
+      if (focusKey) {
+        var el = document.getElementById('t-' + focusKey);
+        if (el) setTimeout(function () { el.scrollIntoView({ block: 'center' }); }, 30);
+      }
+    }
+
+    function viewRecipe(id) {
+      var r = RECIPES[id];
+      if (!r) return viewHome();
+      renderBar('ricette');
+      var uses = ITEMS.filter(function (it) { return it.task.r === id; });
+      var html = '<header class="rec-head"><div class="kicker">' + esc(r.stop) + '</div><h1>' + esc(r.title) + '</h1>' +
+        '<div class="rec-meta"><span class="tag">' + esc(r.dose) + '</span>' + tags(r.g) + '</div>' +
+        (r.intro ? '<p class="rec-intro">' + esc(r.intro) + '</p>' : '') + '</header>';
+      if (uses.length) {
+        html += '<div class="when"><div class="k">QUANDO SI FA</div>' + uses.map(function (it) {
+          return '<a href="#g/' + it.day.id + '/' + it.key + '"><b>' + esc(it.day.short) + (it.task.t ? ' ' + it.task.t : '') + '</b><span>' + esc(it.task.w) + '</span></a>';
+        }).join('') + '</div>';
+      }
+      html += '<h3 class="part">Ingredienti</h3>';
+      var groups = r.parts || [['', r.ing]];
+      groups.forEach(function (gr) {
+        if (gr[0]) html += '<h4 class="sub">' + esc(gr[0]) + '</h4>';
+        html += '<table class="ing"><tbody>' + gr[1].map(function (row) { return '<tr><td class="q">' + esc(row[0]) + '</td><td>' + esc(row[1]) + '</td></tr>'; }).join('') + '</tbody></table>';
+      });
+      // Le righe senza punto finale sono i titoletti di fase
+      html += '<h3 class="part">Procedimento</h3><ol class="steps">' + r.steps.map(function (s) {
+        return /[.!?:)"]$/.test(s) ? '<li class="st">' + esc(s) + '</li>' : '<li class="grp">' + esc(s) + '</li>';
+      }).join('') + '</ol>';
+      if (r.note) html += '<div class="note">' + esc(r.note) + '</div>';
+      if (r.src) {
+        var links = r.src.slice(1).map(function (u, i) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + (r.src.length > 2 ? 'link ' + (i + 1) : 'apri') + '</a>'; }).join(' · ');
+        html += '<p class="src">Ricetta di partenza: ' + esc(r.src[0]) + ' (' + links + '). Dosi e tempi qui sopra sono adattati alla nostra cena.</p>';
+      } else {
+        html += '<p class="src">Ricetta nostra, con le dosi della lista della spesa.</p>';
+      }
+      app.innerHTML = html;
+    }
+
+    function viewRecipes() {
+      renderBar('ricette');
+      app.innerHTML = '<header class="day-head"><div class="kicker">In ordine di servizio</div><h1>Ricette</h1>' +
+        '<p class="day-note">Le nostre versioni, con le dosi per la cena. Dentro ogni ricetta c\'è il link alla fonte.</p></header>' + recipeList();
+    }
+
+    function route() {
+      var h = decodeURIComponent(location.hash.replace(/^#/, ''));
+      var p = h.split('/');
+      document.body.setAttribute('data-view', p[0] === 'g' || p[0] === 'r' || p[0] === 'ricette' ? p[0] : 'home');
+      if (p[0] === 'g') viewDay(p[1], p[2]);
+      else if (p[0] === 'r') viewRecipe(p[1]);
+      else if (p[0] === 'ricette') viewRecipes();
+      else viewHome();
+      if (!(p[0] === 'g' && p[2])) window.scrollTo(0, 0);
+    }
+
+    app.addEventListener('change', function (e) {
+      if (e.target.type !== 'checkbox') return;
+      var li = e.target.closest('li.task');
+      var key = li.getAttribute('data-key');
+      if (e.target.checked) done[key] = 1; else delete done[key];
+      li.classList.toggle('done', e.target.checked);
+      save();
+      var day = dayById(key.split('-')[0]);
+      var c = dayCount(day);
+      var el = document.getElementById('count');
+      if (el) el.textContent = c[0] + '/' + c[1] + ' fatti';
+    });
 
     document.getElementById('reset').addEventListener('click', function () {
       if (!confirm('Azzero tutte le spunte su questo telefono?')) return;
-      done = {}; save();
-      document.querySelectorAll('li.task').forEach(function (li) { li.classList.remove('done'); li.querySelector('input').checked = false; });
-      refreshCounts(); markNow();
+      done = {}; save(); route();
     });
 
-    refreshCounts();
-    markNow();
-    setInterval(markNow, 60000);
+    window.addEventListener('hashchange', route);
+    route();
+    // ogni minuto aggiorna la riga "adesso" (solo su home e giorni, senza spostare la pagina)
+    setInterval(function () {
+      var p = location.hash.replace(/^#/, '').split('/');
+      if (p[0] === 'r' || p[0] === 'ricette') return;
+      var y = window.scrollY; route(); window.scrollTo(0, y);
+    }, 60000);
   </script>
   <script src="install.js"></script>
 </body>
