@@ -1452,6 +1452,52 @@ ul, ol {
 }
 
 /* ==========================================================================
+   APP DA INSTALLARE
+   ========================================================================== */
+
+.install {
+  margin-top: 48px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.install__label {
+  margin: 0 0 14px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+[data-theme="light"] .install__label {
+  color: var(--fg);
+}
+
+.install[hidden],
+.install__btn[hidden] {
+  display: none;
+}
+
+button.install__btn {
+  cursor: pointer;
+  text-align: left;
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 0;
+  margin-bottom: 12px;
+}
+
+.install__hint {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  color: var(--fg-muted);
+}
+
+/* ==========================================================================
    FOOTER
    ========================================================================== */
 

@@ -8,6 +8,11 @@
   <meta name="description" content="MEZZANOTTE EXPRESS — Il treno che insegue la mezzanotte. Cena di Capodanno 31.12.2026, partenza ore 20:00." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="Mezzanotte" />
 
   <script>
     (function () {
@@ -697,6 +702,15 @@
     <!-- =========================================================
          FOOTER
     ========================================================== -->
+    <section class="install" id="install" aria-label="Scarica l'app" hidden>
+      <p class="install__label">IL BIGLIETTO SUL TELEFONO</p>
+      <button type="button" class="btn-maps install__btn" id="install-btn" hidden>
+        <span>SCARICA L'APP</span>
+        <span class="btn-maps__arrow" aria-hidden="true">↓</span>
+      </button>
+      <p class="install__hint" id="install-hint"></p>
+    </section>
+
     <footer class="footer">
       <div class="footer__rule" aria-hidden="true"></div>
       <p class="footer__text">
@@ -706,5 +720,6 @@
   </main>
 
   <script src="script.js"></script>
+  <script src="install.js"></script>
 </body>
 </html>

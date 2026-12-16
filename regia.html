@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#111111" />
+  <title>Regia · Mezzanotte Express</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="manifest" href="regia.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="Regia" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #111111;
+      --fg: #F2F0E9;
+      --accent: #FFC700;
+      --muted: rgba(242, 240, 233, 0.64);
+      --dim: rgba(242, 240, 233, 0.38);
+      --line: rgba(242, 240, 233, 0.22);
+      --tint: rgba(242, 240, 233, 0.04);
+      --accent-tint: rgba(255, 199, 0, 0.11);
+      --display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+      --body: 'Archivo', -apple-system, 'Helvetica Neue', sans-serif;
+      --gutter: clamp(16px, 4.5vw, 32px);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 112px; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.45; -webkit-text-size-adjust: 100%; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 var(--gutter); }
+
+    header.top { padding: 28px 0 18px; border-bottom: 1px solid var(--line); }
+    .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    h1 { font-family: var(--display); font-weight: 400; font-size: clamp(44px, 12vw, 72px); line-height: .95; margin: 8px 0 10px; letter-spacing: .01em; }
+    h1 span { color: var(--accent); }
+    .intro { color: var(--muted); max-width: 56ch; margin: 0; }
+
+    nav.days { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+    nav.days .wrap { display: flex; gap: 6px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; scrollbar-width: none; }
+    nav.days a { flex: 0 0 auto; font-family: var(--mono); font-size: 13px; text-decoration: none; color: var(--fg); border: 1px solid var(--line); padding: 7px 11px; border-radius: 2px; }
+    nav.days a .n { color: var(--muted); margin-left: 6px; }
+    nav.days a.now-btn { background: var(--accent); color: #111; border-color: var(--accent); font-weight: 700; }
+    nav.days a.now-btn[hidden] { display: none; }
+
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 18px 0 0; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .tag { display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 2px 6px; border: 1px solid var(--line); border-radius: 2px; color: var(--muted); white-space: nowrap; }
+    .tag.forno { color: #FF8A3D; border-color: rgba(255, 138, 61, .5); }
+    .tag.bimby { color: #6FD3FF; border-color: rgba(111, 211, 255, .5); }
+    .tag.fuoco { color: #FF6B6B; border-color: rgba(255, 107, 107, .5); }
+    .tag.frigo { color: #B8E986; border-color: rgba(184, 233, 134, .5); }
+    .tag.casa { color: var(--muted); }
+
+    section.day { padding: 30px 0 8px; }
+    .day-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 2px solid var(--fg); padding-bottom: 8px; }
+    .day-head h2 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 8vw, 42px); line-height: 1; margin: 0; }
+    .day-head .count { font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
+    .day-note { color: var(--muted); margin: 10px 0 4px; font-size: 15px; }
+
+    ol.tasks { list-style: none; margin: 0; padding: 0; }
+    li.task { border-bottom: 1px solid var(--line); }
+    li.task label { display: grid; grid-template-columns: 62px 1fr 28px; gap: 12px; align-items: start; padding: 13px 0; cursor: pointer; }
+    .time { font-family: var(--display); font-size: 24px; line-height: 1.05; }
+    .time.none { font-family: var(--mono); font-size: 13px; color: var(--dim); padding-top: 5px; }
+    .what { min-width: 0; }
+    .what strong { display: block; font-weight: 600; }
+    .what .detail { display: block; color: var(--muted); font-size: 14.5px; margin-top: 2px; }
+    .what .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+    input[type=checkbox] { appearance: none; -webkit-appearance: none; width: 24px; height: 24px; margin: 2px 0 0; border: 1.5px solid var(--muted); border-radius: 2px; display: grid; place-content: center; cursor: pointer; background: transparent; }
+    input[type=checkbox]::after { content: ''; width: 12px; height: 7px; border-left: 2.5px solid #111; border-bottom: 2.5px solid #111; transform: rotate(-45deg) translate(1px, -1px); opacity: 0; }
+    input[type=checkbox]:checked { background: var(--accent); border-color: var(--accent); }
+    input[type=checkbox]:checked::after { opacity: 1; }
+    li.task.done .what, li.task.done .time { opacity: .38; }
+    li.task.done .what strong { text-decoration: line-through; }
+
+    li.task.stop { background: var(--tint); }
+    li.task.stop label { padding-left: 10px; padding-right: 10px; margin: 0 -10px; }
+    li.task.stop .time { color: var(--accent); }
+    li.task.stop .what strong { font-family: var(--mono); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+
+    li.task.now { box-shadow: inset 4px 0 0 var(--accent); background: var(--accent-tint); }
+    li.task.now label { padding-left: 14px; padding-right: 10px; margin: 0 -10px; }
+    li.task.now .what strong::before { content: 'ADESSO · '; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; color: var(--accent); }
+
+    footer { padding: 34px 0 60px; color: var(--muted); font-size: 14px; }
+    .install[hidden], #install-btn[hidden] { display: none; }
+    .install { margin-top: 22px; }
+    .install__hint { font-family: var(--mono); font-size: 12px; color: var(--dim); margin: 10px 0 0; }
+    footer button { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg); background: transparent; border: 1px solid var(--line); padding: 9px 12px; border-radius: 2px; cursor: pointer; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="kicker">Mezzanotte Express · Solo per la squadra</div>
+      <h1>Regia di <span>bordo</span></h1>
+      <p class="intro">Chi fa cosa e quando, dal 29 dicembre all'una di notte. Spunta quello che è fatto: le spunte restano salvate su questo telefono, non su quello degli altri. Il 31 la riga gialla indica a che punto siamo.</p>
+      <div class="legend">
+        <span class="tag forno">Forno</span>
+        <span class="tag bimby">Bimby</span>
+        <span class="tag fuoco">Fornello</span>
+        <span class="tag frigo">Frigo</span>
+        <span class="tag casa">Casa</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="days" aria-label="Giorni">
+    <div class="wrap" id="daynav">
+      <a href="#" class="now-btn" id="go-now" hidden>Adesso ↓</a>
+    </div>
+  </nav>
+
+  <main class="wrap" id="plan"></main>
+
+  <footer class="wrap">
+    Gli ospiti sanno "partenza 20:00", ma i ritardatari ci sono sempre: l'aperitivo regge fino alle 21:00. Alle 21:30 c'è il punto di controllo. Se manca qualcuno, i ravioli slittano di 15 minuti, ma la mezzanotte non si sposta.
+    <br />
+    <button type="button" id="reset">Azzera le mie spunte</button>
+    <div class="install" id="install" hidden>
+      <button type="button" id="install-btn" hidden>Installa la regia sul telefono ↓</button>
+      <p class="install__hint" id="install-hint"></p>
+    </div>
+  </footer>
+
+  <script>
+    // t: orario (anche vuoto), w: cosa, d: dettaglio, g: tag, s: fermata del treno
+    var PLAN = [
+      { id: 'd29', date: '2026-12-29', short: '29 dic', title: 'Martedì 29', note: 'Spesa grande e partenza della sfoglia.', tasks: [
+        { t: '', w: 'Spesa grande', d: 'Dispensa, bevande, surgelati e materiali. Nella lista della spesa, colonna "Quando".', g: ['casa'] },
+        { t: '', w: 'Bevande al fresco', d: 'Birre, bibite e spumante in garage o in balcone. Vodka in freezer.', g: ['frigo'] },
+        { t: '', w: 'Passaporti', d: 'Ritirati dalla copisteria, piegati e divisi per nome.', g: ['casa'] },
+        { t: '', w: 'Taverna', d: 'Fare spazio a terra per chi resta a dormire.', g: ['casa'] },
+        { t: '21:00', w: 'Pasta sfoglia dei pastéis: il pastello', d: 'Impasta il pastello, avvolgilo nella pellicola e lascialo in frigo tutta la notte.', g: ['frigo'] }
+      ]},
+      { id: 'd30', date: '2026-12-30', short: '30 dic', title: 'Mercoledì 30', note: 'Tutto quello che può aspettare un giorno in frigo.', tasks: [
+        { t: '09:00', w: 'Spesa del fresco', d: 'Cotechino fresco, costine, ravioli, verdure, uova, yogurt, panna, lievito fresco.', g: ['casa'] },
+        { t: '10:00', w: 'Sfoglia dei pastéis: pieghe', d: 'Stendi, chiudi dentro la margarina, fai 3 pieghe con 30 minuti di frigo tra una e l\'altra. Poi arrotola a cilindro, pellicola, frigo.', g: ['frigo'] },
+        { t: '14:00', w: 'Biga del pane di semola', d: 'La biga riposa fino a domattina.', g: ['bimby'] },
+        { t: '15:00', w: 'Hummus', d: 'In una ciotola coperta, in frigo.', g: ['bimby', 'frigo'] },
+        { t: '15:30', w: 'Salsa barbecue fatta in casa', d: 'Fredda in un barattolo, in frigo.', g: ['fuoco', 'frigo'] },
+        { t: '16:30', w: 'Lenticchie al sugo', d: 'Il giorno dopo sono più buone. In frigo.', g: ['bimby', 'frigo'] },
+        { t: '17:30', w: 'Ripieno dei samosa', d: 'Patate e piselli, freddo in frigo.', g: ['fuoco', 'frigo'] },
+        { t: '', w: 'Ragù per i ravioli', d: 'Pronto in frigo.', g: ['frigo'] },
+        { t: '', w: 'Tavola per 11', d: 'Sedie, tovaglia; conta piatti, bicchieri, posate e calici da spumante.', g: ['casa'] },
+        { t: '', w: 'Zona fuochi', d: 'Spazio libero all\'aperto, secchio d\'acqua, accendino lungo.', g: ['casa'] }
+      ]},
+      { id: 'd31', date: '2026-12-31', short: '31 giorno', title: 'Giovedì 31 · giorno', note: 'Il forno lavora a turni: pane, pastéis, costine, salatini.', tasks: [
+        { t: '08:00', w: 'Impasto del pane di semola', d: 'Biga + semola.', g: ['bimby'] },
+        { t: '08:15', w: 'Impasto della focaccia genovese', d: '', g: ['bimby'] },
+        { t: '09:00', w: 'Crema dei pastéis', d: 'Dose doppia. Pellicola a contatto, poi in frigo.', g: ['bimby', 'frigo'] },
+        { t: '11:00', w: 'Forma la pagnotta', d: '', g: [] },
+        { t: '11:15', w: 'Focaccia in forno', d: 'Fino alle 11:40 circa.', g: ['forno'] },
+        { t: '11:45', w: 'Pane in forno', d: 'Fino alle 12:35, poi a raffreddare su una griglia.', g: ['forno'] },
+        { t: '13:00', w: 'Pastéis: fodera e riempi', d: 'Taglia il cilindro di sfoglia a dischi, fodera gli stampini e riempi con la crema.', g: [] },
+        { t: '13:15', w: 'Pastéis in forno', d: 'Forno al massimo, 12–15 minuti per teglia. Poi a raffreddare.', g: ['forno'] },
+        { t: '14:30', w: 'Costine: prima cottura', d: 'Condite e chiuse nell\'alluminio, forno a 150° per 2 ore. Poi riposano coperte.', g: ['forno'] },
+        { t: '16:45', w: 'Salatini di sfoglia', d: 'Girelle, wurstel, sesamo e papavero. Forno a 200° per circa 15 minuti. Si servono a temperatura ambiente.', g: ['forno'] },
+        { t: '17:30', w: 'Samosa: chiudi i triangoli', d: 'Pasta fillo e ripieno, sulla teglia, coperti in frigo fino a stasera.', g: ['frigo'] },
+        { t: '18:00', w: 'Coleslaw', d: 'Dose della ricetta (per 4). In frigo.', g: ['frigo'] },
+        { t: '18:15', w: 'Verdure crude', d: 'Carote, finocchi e peperoni a bastoncini, in acqua fredda in frigo.', g: ['frigo'] },
+        { t: '18:30', w: 'Apparecchia', d: 'Un passaporto per posto: è il segnaposto. Spumante in frigo. Lavastoviglie vuota.', g: ['casa'] },
+        { t: '19:15', w: 'Antipasti nelle ciotole', d: 'Hummus e insalata russa coperti in frigo; focaccia e pane tagliati.', g: ['frigo'] },
+        { t: '19:45', w: 'Forno a 200° per i samosa', d: 'E una doccia veloce, se avanza tempo.', g: ['forno'] }
+      ]},
+      { id: 'sera', date: '2026-12-31', short: '31 sera', title: 'Giovedì 31 · sera', note: 'La regia della cena, fino al dolce.', tasks: [
+        { t: '20:00', w: 'Arrivano gli ospiti', d: 'Accoglienza, giacche, bottiglie dal mondo in fila.', g: ['casa'] },
+        { t: '20:05', w: 'Samosa in forno', d: '200° per 20–25 minuti.', g: ['forno'] },
+        { t: '20:30', w: 'Karachi · aperitivo', d: 'Samosa e salatini, in piedi.', g: [], s: true },
+        { t: '20:30', w: 'Cotechino sul fuoco', d: 'Bucherellato, in pentola con acqua fredda, a fuoco dolce per circa 3 ore.', g: ['fuoco'] },
+        { t: '20:50', w: 'Antipasti in tavola', d: 'Hummus, verdure crude, insalata russa, focaccia e pane.', g: [] },
+        { t: '21:00', w: 'Dubai · antipasti', d: 'Tutti a tavola: ognuno cerca il suo passaporto.', g: [], s: true },
+        { t: '21:30', w: 'Punto di controllo', d: 'Arrivati tutti? Acqua dei ravioli sul fuoco, ragù a scaldare. Se manca qualcuno, i ravioli slittano di 15 minuti.', g: ['fuoco'] },
+        { t: '21:50', w: 'Ravioli in acqua', d: 'Pochi minuti, poi conditi con il ragù.', g: ['fuoco'] },
+        { t: '21:55', w: 'Vodka dal freezer', d: 'Bicchierini e cetriolini.', g: ['frigo'] },
+        { t: '22:00', w: 'Varsavia · primo', d: 'Shot di vodka e ravioli al ragù.', g: [], s: true },
+        { t: '22:15', w: 'Forno a 220°', d: '', g: ['forno'] },
+        { t: '22:30', w: 'Costine: glassatura', d: 'Spennella con la salsa barbecue e metti in forno per 20–25 minuti. A metà cottura, ripassa la salsa.', g: ['forno'] },
+        { t: '22:40', w: 'Lavastoviglie n° 1', d: 'Piatti di antipasti e primo.', g: ['casa'] },
+        { t: '22:50', w: 'Coleslaw fuori dal frigo', d: '', g: ['frigo'] },
+        { t: '23:00', w: 'Johannesburg · secondo', d: 'Costine glassate e coleslaw.', g: [], s: true },
+        { t: '23:00', w: 'Purè', d: 'Pronto in circa 30 minuti.', g: ['bimby'] },
+        { t: '23:15', w: 'Lenticchie a scaldare', d: 'Prepara anche spumante e calici.', g: ['fuoco'] },
+        { t: '23:30', w: 'Cotechino: scola e affetta', d: 'Fallo riposare 5 minuti, poi taglia a fette spesse.', g: [] },
+        { t: '23:40', w: 'Capolinea · mezzanotte', d: 'Cotechino, purè e lenticchie. Spumante a tutti.', g: [], s: true },
+        { t: '23:58', w: 'Countdown', d: 'Calici pieni, tutti in piedi.', g: [] },
+        { t: '00:00', w: 'Buon 2027', d: '', g: [], s: true },
+        { t: '00:10', w: 'Fuochi', d: 'Solo fontane a terra e stelline, con il secchio d\'acqua vicino. Lontano dal bosco.', g: ['casa'] },
+        { t: '00:45', w: 'Pastéis a intiepidire', d: 'Forno a 180° per 5 minuti. Pandoro aperto.', g: ['forno'] },
+        { t: '01:00', w: 'Lisbona · dolce', d: 'Pastéis de nata e pandoro.', g: [], s: true },
+        { t: '01:30', w: 'Lavastoviglie n° 2', d: 'Tutto il resto.', g: ['casa'] }
+      ]}
+    ];
+
+    var KEY = 'mx-regia-v1';
+    var done = {};
+    try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { done = {}; }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+
+    var TAGNAME = { forno: 'Forno', bimby: 'Bimby', fuoco: 'Fornello', frigo: 'Frigo', casa: 'Casa' };
+    var plan = document.getElementById('plan');
+    var nav = document.getElementById('daynav');
+    var items = [];
+
+    function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+    // Le ore dopo mezzanotte della sera del 31 appartengono al 1° gennaio
+    function stamp(day, t) {
+      if (!t) return null;
+      var date = day.date;
+      if (day.id === 'sera' && t < '12:00') date = '2027-01-01';
+      return new Date(date + 'T' + t + ':00+01:00').getTime();
+    }
+
+    PLAN.forEach(function (day) {
+      var sec = document.createElement('section');
+      sec.className = 'day';
+      sec.id = day.id;
+      var html = '<div class="day-head"><h2>' + esc(day.title) + '</h2><span class="count" data-count="' + day.id + '"></span></div>';
+      if (day.note) html += '<p class="day-note">' + esc(day.note) + '</p>';
+      html += '<ol class="tasks">';
+      day.tasks.forEach(function (task, i) {
+        var key = day.id + '-' + i;
+        var tags = (task.g || []).map(function (g) { return '<span class="tag ' + g + '">' + TAGNAME[g] + '</span>'; }).join('');
+        html += '<li class="task' + (task.s ? ' stop' : '') + '" data-key="' + key + '">' +
+          '<label>' +
+          (task.t ? '<span class="time">' + task.t + '</span>' : '<span class="time none">quando vuoi</span>') +
+          '<span class="what"><strong>' + esc(task.w) + '</strong>' +
+          (task.d ? '<span class="detail">' + esc(task.d) + '</span>' : '') +
+          (tags ? '<span class="tags">' + tags + '</span>' : '') +
+          '</span>' +
+          '<input type="checkbox" aria-label="Fatto: ' + esc(task.w) + '"' + (done[key] ? ' checked' : '') + ' />' +
+          '</label></li>';
+        items.push({ key: key, day: day.id, at: stamp(day, task.t) });
+      });
+      html += '</ol>';
+      sec.innerHTML = html;
+      plan.appendChild(sec);
+
+      var a = document.createElement('a');
+      a.href = '#' + day.id;
+      a.innerHTML = esc(day.short) + '<span class="n" data-navcount="' + day.id + '"></span>';
+      nav.appendChild(a);
+    });
+
+    function refreshCounts() {
+      PLAN.forEach(function (day) {
+        var tot = day.tasks.length, n = 0;
+        day.tasks.forEach(function (t, i) { if (done[day.id + '-' + i]) n++; });
+        var c = document.querySelector('[data-count="' + day.id + '"]');
+        if (c) c.textContent = n + '/' + tot + ' fatti';
+        var nc = document.querySelector('[data-navcount="' + day.id + '"]');
+        if (nc) nc.textContent = n + '/' + tot;
+      });
+    }
+
+    plan.addEventListener('change', function (e) {
+      if (e.target.type !== 'checkbox') return;
+      var li = e.target.closest('li.task');
+      var key = li.getAttribute('data-key');
+      if (e.target.checked) done[key] = 1; else delete done[key];
+      li.classList.toggle('done', e.target.checked);
+      save(); refreshCounts(); markNow();
+    });
+
+    document.querySelectorAll('li.task').forEach(function (li) {
+      if (done[li.getAttribute('data-key')]) li.classList.add('done');
+    });
+
+    // Prova: regia.html?sim=2026-12-31T21:30
+    function now() {
+      var m = /[?&]sim=([^&]+)/.exec(location.search);
+      if (m) {
+        var v = decodeURIComponent(m[1]);
+        if (/^\d{1,2}:\d{2}$/.test(v)) v = '2026-12-31T' + (v.length === 4 ? '0' + v : v);
+        var t = new Date(v + ':00+01:00').getTime();
+        if (!isNaN(t)) return t;
+      }
+      return Date.now();
+    }
+
+    var goNow = document.getElementById('go-now');
+    function markNow() {
+      document.querySelectorAll('li.task.now').forEach(function (li) { li.classList.remove('now'); });
+      var t = now();
+      var start = new Date('2026-12-31T00:00:00+01:00').getTime();
+      var end = new Date('2027-01-01T03:00:00+01:00').getTime();
+      if (t < start || t > end) { goNow.hidden = true; return; }
+      // la riga "adesso" = l'ultimo compito con orario già scattato
+      var cur = null;
+      items.forEach(function (it) { if (it.at !== null && it.at <= t) cur = it; });
+      if (!cur) { goNow.hidden = true; return; }
+      var li = document.querySelector('li.task[data-key="' + cur.key + '"]');
+      li.classList.add('now');
+      goNow.hidden = false;
+      goNow.setAttribute('href', '#');
+      goNow.onclick = function (e) { e.preventDefault(); li.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+    }
+
+    document.getElementById('reset').addEventListener('click', function () {
+      if (!confirm('Azzero tutte le spunte su questo telefono?')) return;
+      done = {}; save();
+      document.querySelectorAll('li.task').forEach(function (li) { li.classList.remove('done'); li.querySelector('input').checked = false; });
+      refreshCounts(); markNow();
+    });
+
+    refreshCounts();
+    markNow();
+    setInterval(markNow, 60000);
+  </script>
+  <script src="install.js"></script>
+</body>
+</html>
